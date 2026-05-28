@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title>CO</title>
+  <rect width="64" height="64" rx="10" fill="#080d0f" />
+  <path d="M12 18h40M12 32h40M12 46h40M18 12v40M32 12v40M46 12v40" stroke="#edf1eb" stroke-opacity="0.12" />
+  <rect x="11" y="11" width="42" height="42" rx="6" fill="#0d1417" stroke="#edf1eb" stroke-opacity="0.18" />
+  <circle cx="50" cy="14" r="3" fill="#f4b23c" />
+  <text
+    x="50%"
+    y="55%"
+    text-anchor="middle"
+    font-family="Arial, sans-serif"
+    font-size="22"
+    font-weight="700"
+    fill="#edf1eb"
+  >
+    CO
+  </text>
+</svg>
