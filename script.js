@@ -235,7 +235,7 @@ function createStackBadge(label) {
 
 function hydrateStackBadges() {
   document.querySelectorAll(".stack-item").forEach((item) => {
-    const icon = item.querySelector("img");
+    const icon = item.querySelector("img, .stack-ico");
 
     if (!icon) {
       return;
@@ -515,10 +515,327 @@ async function loadPortfolio() {
   }
 }
 
+/* ── Calculadora: independiente vs. empleado directo ──────────
+ * Parámetros de ley vigentes en Colombia para 2026.
+ * Empleado: el presupuesto es el costo total, así que el salario
+ * se despeja dividiendo por el factor de carga.
+ * Independiente: el presupuesto son los honorarios; la seguridad
+ * social la asume el contratista sobre un IBC del 40%.
+ */
+const legal2026 = {
+  smmlv: 1750905,
+  auxilioTransporte: 249095,
+  topeAuxilio: 1750905 * 2,
+  ibcIndependiente: 0.4,
+  saludIndependiente: 0.125,
+  pensionIndependiente: 0.16,
+  topeIbc: 1750905 * 25,
+  empleador: {
+    pension: 0.12,
+    salud: 0.085,
+    caja: 0.04,
+    sena: 0.02,
+    icbf: 0.03,
+  },
+  prestaciones: {
+    cesantias: 0.0833,
+    interesesCesantias: 0.01,
+    prima: 0.0833,
+    vacaciones: 0.0417,
+  },
+};
+
+const currencyFormatter = new Intl.NumberFormat("es-CO", {
+  style: "currency",
+  currency: "COP",
+  maximumFractionDigits: 0,
+});
+
+function formatCurrency(value) {
+  return currencyFormatter.format(Math.round(value || 0));
+}
+
+function parseCurrencyInput(value) {
+  const digits = String(value).replace(/\D/g, "");
+  return digits ? Number(digits) : 0;
+}
+
+function formatThousands(value) {
+  return new Intl.NumberFormat("es-CO", { maximumFractionDigits: 0 }).format(value);
+}
+
+/* Costo total para la empresa por cada peso de salario. El auxilio de
+ * transporte no cotiza a seguridad social pero sí entra en las bases de
+ * cesantías y prima, por eso se maneja aparte del factor multiplicativo. */
+function computeEmployerFactors({ exonerado, arlRate }) {
+  const { empleador, prestaciones } = legal2026;
+
+  const sobreSalario =
+    empleador.pension +
+    empleador.caja +
+    arlRate / 100 +
+    (exonerado ? 0 : empleador.salud + empleador.sena + empleador.icbf);
+
+  const sobreSalarioYAuxilio =
+    prestaciones.cesantias + prestaciones.interesesCesantias + prestaciones.prima;
+
+  return {
+    salaryFactor: 1 + sobreSalario + sobreSalarioYAuxilio + prestaciones.vacaciones,
+    auxilioFactor: 1 + sobreSalarioYAuxilio,
+    sobreSalario,
+    sobreSalarioYAuxilio,
+  };
+}
+
+/* Costo total mensual para la empresa de un empleado con este salario.
+ * El auxilio de transporte solo aplica hasta 2 SMMLV. */
+function computeEmployeeCost(salary, options) {
+  const factors = computeEmployerFactors(options);
+  const { auxilioTransporte, topeAuxilio } = legal2026;
+  const auxilio =
+    options.incluirAuxilio && salary <= topeAuxilio ? auxilioTransporte : 0;
+
+  return {
+    salary,
+    auxilio,
+    total: salary * factors.salaryFactor + auxilio * factors.auxilioFactor,
+    takeHome: salary + auxilio,
+    factors,
+  };
+}
+
+function buildEmployeeBreakdown(salary, auxilio, options) {
+  const { empleador, prestaciones } = legal2026;
+  const base = salary;
+  const baseConAuxilio = salary + auxilio;
+  const rows = [];
+
+  rows.push({ label: "Salario base", value: salary });
+
+  if (auxilio > 0) {
+    rows.push({ label: "Auxilio de transporte", value: auxilio });
+  }
+
+  rows.push({ label: "Pensión empleador (12%)", value: base * empleador.pension });
+
+  if (!options.exonerado) {
+    rows.push({ label: "Salud empleador (8,5%)", value: base * empleador.salud });
+    rows.push({ label: "SENA (2%)", value: base * empleador.sena });
+    rows.push({ label: "ICBF (3%)", value: base * empleador.icbf });
+  }
+
+  rows.push({ label: "Caja de compensación (4%)", value: base * empleador.caja });
+  rows.push({ label: `ARL (${options.arlRate}%)`, value: base * (options.arlRate / 100) });
+  rows.push({ label: "Cesantías (8,33%)", value: baseConAuxilio * prestaciones.cesantias });
+  rows.push({
+    label: "Intereses de cesantías (1%)",
+    value: baseConAuxilio * prestaciones.interesesCesantias,
+  });
+  rows.push({ label: "Prima de servicios (8,33%)", value: baseConAuxilio * prestaciones.prima });
+  rows.push({ label: "Vacaciones (4,17%)", value: base * prestaciones.vacaciones });
+
+  return rows;
+}
+
+function buildIndependentBreakdown(fee, arlRate) {
+  const { ibcIndependiente, saludIndependiente, pensionIndependiente, smmlv, topeIbc } = legal2026;
+
+  const ibc = Math.min(Math.max(fee * ibcIndependiente, smmlv), topeIbc);
+  const salud = ibc * saludIndependiente;
+  const pension = ibc * pensionIndependiente;
+  const arl = ibc * (arlRate / 100);
+
+  const totalContractorCost = salud + pension + arl;
+
+  return {
+    ibc,
+    salud,
+    pension,
+    arl,
+    totalContractorCost,
+    net: fee - totalContractorCost,
+    contractorRows: [
+      { label: "IBC (40% del contrato)", value: ibc, muted: true },
+      { label: "Salud 12,5% — la asumo yo", value: salud, muted: true },
+      { label: "Pensión 16% — la asumo yo", value: pension, muted: true },
+      { label: `ARL ${arlRate}% — la asumo yo`, value: arl, muted: true },
+    ],
+  };
+}
+
+function renderBreakdown(container, rows) {
+  container.innerHTML = "";
+
+  for (const row of rows) {
+    const item = document.createElement("li");
+
+    if (row.muted) {
+      item.classList.add("is-muted");
+    }
+
+    const label = document.createElement("span");
+    label.textContent = row.label;
+
+    const value = document.createElement("b");
+    value.textContent = row.value === 0 && row.muted ? "$0" : formatCurrency(row.value);
+
+    item.append(label, value);
+    container.appendChild(item);
+  }
+}
+
+function bindRoiCalculator() {
+  const form = document.querySelector("#roi-form");
+
+  if (!form) {
+    return;
+  }
+
+  const salaryInput = document.querySelector("#roi-salary");
+  const salaryRange = document.querySelector("#roi-salary-range");
+  const splitRange = document.querySelector("#roi-split");
+  const splitValue = document.querySelector("#roi-split-value");
+  const splitFlag = document.querySelector("#roi-split-flag");
+  const arlInput = document.querySelector("#roi-arl");
+  const arlIndInput = document.querySelector("#roi-arl-ind");
+  const exoneradoInput = document.querySelector("#roi-exonerado");
+  const transporteInput = document.querySelector("#roi-transporte");
+
+  const empTotal = document.querySelector("#roi-emp-total");
+  const empTake = document.querySelector("#roi-emp-take");
+  const empBreakdown = document.querySelector("#roi-emp-breakdown");
+  const indTotal = document.querySelector("#roi-ind-total");
+  const indNet = document.querySelector("#roi-ind-net");
+  const indBreakdown = document.querySelector("#roi-ind-breakdown");
+  const delta = document.querySelector("#roi-delta");
+  const deltaSub = document.querySelector("#roi-delta-sub");
+  const deltaYear = document.querySelector("#roi-delta-year");
+  const deltaPct = document.querySelector("#roi-delta-pct");
+  const verdictNote = document.querySelector("#roi-verdict-note");
+
+  const clampSalary = (value) => {
+    const min = Number(salaryRange.min);
+    const max = Number(salaryRange.max);
+    return Math.min(Math.max(value, min), max);
+  };
+
+  const update = () => {
+    const salary = clampSalary(parseCurrencyInput(salaryInput.value));
+    const arlRate = Number(arlInput.value) || 0;
+    const arlRateInd = Number(arlIndInput.value) || 0;
+    const options = {
+      exonerado: exoneradoInput.checked,
+      incluirAuxilio: transporteInput.checked,
+      arlRate,
+    };
+
+    /* La exoneración del Art. 114-1 solo cubre salarios bajo 10 SMMLV. */
+    if (options.exonerado && salary >= legal2026.smmlv * 10) {
+      options.exonerado = false;
+      options.exoneracionAnulada = true;
+    }
+
+    const employee = computeEmployeeCost(salary, options);
+    const employeeRows = buildEmployeeBreakdown(employee.salary, employee.auxilio, options);
+
+    /* El ahorro bruto es toda la carga que desaparece. El deslizador
+     * decide qué parte se queda la empresa y qué parte va a la tarifa. */
+    const grossSaving = employee.total - employee.takeHome;
+    const companyShare = Number(splitRange.value) / 100;
+    const fee = employee.takeHome + grossSaving * (1 - companyShare);
+    const companySaving = employee.total - fee;
+    const pct = employee.total > 0 ? (companySaving / employee.total) * 100 : 0;
+
+    const independent = buildIndependentBreakdown(fee, arlRateInd);
+
+    splitValue.textContent = `${Math.round((1 - companyShare) * 100)}% / ${Math.round(
+      companyShare * 100
+    )}%`;
+
+    /* Si el neto queda por debajo del salario nominal, la modalidad deja de
+     * ser equivalente para mí: hay que decirlo en vez de esconderlo. */
+    const netBelowSalary = independent.net < employee.takeHome;
+    splitFlag.hidden = !netBelowSalary;
+
+    if (netBelowSalary) {
+      splitFlag.textContent = `Con este reparto mi neto (${formatCurrency(
+        independent.net
+      )}) queda por debajo del salario del cargo (${formatCurrency(
+        employee.takeHome
+      )}). El ahorro para la empresa sigue siendo real, pero la tarifa deja de ser equivalente para mí.`;
+    }
+
+    empTotal.textContent = formatCurrency(employee.total);
+    empTake.textContent = formatCurrency(employee.takeHome);
+    renderBreakdown(empBreakdown, employeeRows);
+
+    indTotal.textContent = formatCurrency(fee);
+    indNet.textContent = formatCurrency(independent.net);
+    renderBreakdown(indBreakdown, [
+      { label: "Honorarios mensuales", value: fee },
+      { label: "Prestaciones sociales", value: 0, muted: true },
+      { label: "Seguridad social empleador", value: 0, muted: true },
+      { label: "Parafiscales (SENA, ICBF, caja)", value: 0, muted: true },
+      ...independent.contractorRows,
+    ]);
+
+    delta.textContent = formatCurrency(companySaving);
+    deltaYear.textContent = formatCurrency(companySaving * 12);
+    deltaPct.textContent = `${pct.toFixed(0)}%`;
+    deltaSub.textContent = `Por el mismo perfil, la empresa pasa de pagar ${formatCurrency(
+      employee.total
+    )} a ${formatCurrency(fee)} al mes. Mismo trabajo, sin nómina ni carga prestacional.`;
+
+    const exoneracionNota = options.exoneracionAnulada
+      ? ` La exoneración del Art. 114-1 no aplica porque el salario supera 10 SMMLV (${formatCurrency(
+          legal2026.smmlv * 10
+        )}).`
+      : "";
+
+    verdictNote.textContent = `Un salario de ${formatCurrency(
+      employee.salary
+    )} le cuesta realmente ${formatCurrency(
+      employee.total
+    )} al mes: sobre el salario van prestaciones, seguridad social del empleador y parafiscales. Ese recargo desaparece con un contrato de prestación de servicios, porque salud (12,5%), pensión (16%) y ARL las asumo yo sobre mi IBC de ${formatCurrency(
+      independent.ibc
+    )}.${exoneracionNota}`;
+  };
+
+  salaryInput.addEventListener("input", () => {
+    const raw = parseCurrencyInput(salaryInput.value);
+    salaryInput.value = raw ? formatThousands(raw) : "";
+    salaryRange.value = String(clampSalary(raw));
+    update();
+  });
+
+  salaryInput.addEventListener("blur", () => {
+    const value = clampSalary(parseCurrencyInput(salaryInput.value));
+    salaryInput.value = formatThousands(value);
+    salaryRange.value = String(value);
+    update();
+  });
+
+  salaryRange.addEventListener("input", () => {
+    salaryInput.value = formatThousands(Number(salaryRange.value));
+    update();
+  });
+
+  [splitRange, arlInput, arlIndInput, exoneradoInput, transporteInput].forEach((input) => {
+    input.addEventListener("input", update);
+    input.addEventListener("change", update);
+  });
+
+  form.addEventListener("submit", (event) => event.preventDefault());
+
+  update();
+}
+
 bindFilters();
+bindRoiCalculator();
 bindScrollEffects();
 bindNavSpy();
 bindHeroLayoutMode();
+bindInteractiveCards();
 observeReveals();
 hydrateStackBadges();
 loadPortfolio();
