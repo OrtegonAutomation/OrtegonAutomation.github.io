@@ -1159,6 +1159,57 @@ function bindRoiCalculator() {
 }
 
 
+
+/* ── Consola del agente: recorre las rutinas como si se ejecutaran ── */
+function bindAgentConsole() {
+  const items = $$("#routine-list li");
+  const log = $("#agent-log");
+  if (!items.length || !log) return;
+  const logs = [
+    ["consultando órdenes abiertas en SAP PM…", "brief enviado a 4 destinatarios"],
+    ["revisando 38 alertas de la última hora…", "2 avisos propuestos, esperan aprobación"],
+    ["leyendo adjunto factura_0193.pdf…", "registro creado y validado"],
+    ["transcribiendo 42 min de audio…", "acta en Drive con 6 compromisos"],
+    ["consolidando indicadores de la semana…", "informe publicado para el comité"],
+  ];
+  let i = 0;
+  let timer = null;
+  const paint = () => {
+    items.forEach((li, k) => {
+      li.classList.toggle("is-running", k === i);
+      li.classList.toggle("is-done", k < i);
+    });
+  };
+  const step = () => {
+    const current = i;
+    paint();
+    log.textContent = `› ${logs[current][0]}`;
+    setTimeout(() => {
+      log.textContent = `✓ ${logs[current][1]}`;
+    }, 1500);
+    i = (i + 1) % items.length;
+  };
+  const start = () => {
+    if (timer) return;
+    step();
+    timer = setInterval(step, 3000);
+  };
+  const stop = () => {
+    clearInterval(timer);
+    timer = null;
+  };
+  if (prefersReduced) {
+    paint();
+    log.textContent = `✓ ${logs[0][1]}`;
+    return;
+  }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((entries) => (entries[0].isIntersecting ? start() : stop()), { threshold: 0.2 }).observe($("#routine-list"));
+  } else {
+    start();
+  }
+}
+
 /* ── Arranque ───────────────────────────────────────────────────── */
 function init() {
   const year = $("#year");
@@ -1169,6 +1220,7 @@ function init() {
   bindFilters();
   bindRoiCalculator();
   bindMobileNav();
+  bindAgentConsole();
   bindCounters();
   bindTilt();
   bindMagnetic();

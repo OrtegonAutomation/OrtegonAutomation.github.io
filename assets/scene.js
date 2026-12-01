@@ -104,11 +104,12 @@
       { pos: V(0, 0, 0), cam: V(0, 1.2, 17.5), look: V(-4.6, 0.3, 0) },
       { pos: V(30, -1, -16), cam: V(6, 9.5, 18), look: V(-5.4, 1.4, 0) },
       { pos: V(58, 2, -4), cam: V(-2, 1, 18), look: V(-5.8, 0, 0) },
-      { pos: V(86, 0, -20), cam: V(0, 3.5, 17), look: V(0, 0.5, 0) },
-      { pos: V(112, 0, -4), cam: V(3, -1, 18.5), look: V(-5.6, 0.4, 0) },
-      { pos: V(140, -1, -18), cam: V(-3, 6, 18), look: V(-5.6, 0.6, 0) },
-      { pos: V(168, 0, -4), cam: V(2, 6.5, 18), look: V(-4.6, -0.4, 0) },
-      { pos: V(196, 1, -16), cam: V(0, 1.5, 16), look: V(-4.2, 0.4, 0) },
+      { pos: V(86, 1, -18), cam: V(2, 4.5, 17), look: V(-5.4, 0.2, 0) },
+      { pos: V(114, 0, -20), cam: V(0, 3.5, 17), look: V(0, 0.5, 0) },
+      { pos: V(140, 0, -4), cam: V(3, -1, 18.5), look: V(-5.6, 0.4, 0) },
+      { pos: V(168, -1, -18), cam: V(-3, 6, 18), look: V(-5.6, 0.6, 0) },
+      { pos: V(196, 0, -4), cam: V(2, 6.5, 18), look: V(-4.6, -0.4, 0) },
+      { pos: V(224, 1, -16), cam: V(0, 1.5, 16), look: V(-4.2, 0.4, 0) },
     ];
 
     const islands = ISLANDS.map((def) => {
@@ -123,7 +124,7 @@
     const dustGeo = new THREE.BufferGeometry();
     const dustPos = new Float32Array(dustCount * 3);
     for (let i = 0; i < dustCount; i++) {
-      dustPos[i * 3] = rand(-30, 230);
+      dustPos[i * 3] = rand(-30, 260);
       dustPos[i * 3 + 1] = rand(-9, 16);
       dustPos[i * 3 + 2] = rand(-48, 16);
     }
@@ -134,7 +135,7 @@
     const amberDustGeo = new THREE.BufferGeometry();
     const amberPos = new Float32Array(Math.floor(dustCount / 4) * 3);
     for (let i = 0; i < amberPos.length / 3; i++) {
-      amberPos[i * 3] = rand(-30, 230);
+      amberPos[i * 3] = rand(-30, 260);
       amberPos[i * 3 + 1] = rand(-6, 12);
       amberPos[i * 3 + 2] = rand(-40, 10);
     }
@@ -143,7 +144,7 @@
     scene.add(amberDust);
 
     const grid = new THREE.GridHelper(480, 240, C.amberDeep, 0x2a3a3e);
-    grid.position.set(100, -6.5, -10);
+    grid.position.set(112, -6.5, -10);
     grid.material.transparent = true;
     grid.material.opacity = 0.16;
     grid.material.depthWrite = false;
@@ -361,7 +362,116 @@
       };
     })(islands[2]);
 
-    // ── 3 · Carrusel de proyectos ─────────────────────────────────────
+    // ── 3 · Agente con rutinas ────────────────────────────────────────
+    (function buildAgent(island) {
+      const g = island.group;
+      const R = 4.2;
+      const dial = new THREE.Group();
+      dial.rotation.x = -1.05;
+      g.add(dial);
+
+      const core = new THREE.Mesh(
+        new THREE.OctahedronGeometry(1.2, 0),
+        metal(C.steelHi, { flatShading: true, emissive: 0x2a1b04, emissiveIntensity: 0.7 })
+      );
+      const coreEdges = new THREE.LineSegments(new THREE.EdgesGeometry(core.geometry), lineMat(C.amber, 0.8));
+      core.add(coreEdges);
+      g.add(core);
+
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(R, 0.03, 8, 180), new THREE.MeshBasicMaterial({ color: C.white, transparent: true, opacity: 0.35 }));
+      dial.add(ring);
+      for (let k = 0; k < 60; k++) {
+        const major = k % 5 === 0;
+        const tick = new THREE.Mesh(
+          new THREE.BoxGeometry(0.04, major ? 0.42 : 0.18, 0.04),
+          new THREE.MeshBasicMaterial({ color: major ? C.amber : 0x8a9a9c, transparent: true, opacity: major ? 0.9 : 0.4 })
+        );
+        const a = (k / 60) * Math.PI * 2;
+        tick.position.set(Math.cos(a) * (R + 0.45), Math.sin(a) * (R + 0.45), 0);
+        tick.rotation.z = a - Math.PI / 2;
+        dial.add(tick);
+      }
+      const hand = new THREE.Mesh(new THREE.BoxGeometry(R - 0.3, 0.05, 0.05), new THREE.MeshBasicMaterial({ color: C.amber }));
+      hand.geometry.translate((R - 0.3) / 2, 0, 0);
+      dial.add(hand);
+
+      // Rutinas: nodos sobre el dial
+      const angles = [0.35, 1.6, 2.7, 3.9, 5.2];
+      const routines = angles.map((a) => {
+        const node = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.42, 0.42), metal(0x55656a, { emissive: C.amber, emissiveIntensity: 0 }));
+        node.position.set(Math.cos(a) * R, Math.sin(a) * R, 0);
+        dial.add(node);
+        return { node, a, heat: 0 };
+      });
+
+      // Paquetes de trabajo: rutina → núcleo (ámbar) → salida (verde)
+      const packets = [];
+      const pkGeo = new THREE.SphereGeometry(0.11, 12, 12);
+      for (let k = 0; k < 10; k++) {
+        const m = new THREE.Mesh(pkGeo, new THREE.MeshBasicMaterial({ color: C.amber, transparent: true, opacity: 0 }));
+        g.add(m);
+        packets.push({ m, t: 1, from: V(0, 0, 0), out: V(0, 0, 0) });
+      }
+      const tmpW = V(0, 0, 0);
+      const launch = (r) => {
+        const p = packets.find((q) => q.t >= 1);
+        if (!p) return;
+        r.node.getWorldPosition(tmpW);
+        p.from.copy(g.worldToLocal(tmpW.clone()));
+        p.out.set(rand(-1, 1), rand(0.6, 1.2), rand(-1, 1)).normalize().multiplyScalar(7);
+        p.t = 0;
+      };
+
+      let lastAngle = 0;
+      let pulse = 0;
+      let prev = 0;
+      island.update = (t, a) => {
+        const dt = Math.min(0.05, Math.max(0, t - prev));
+        prev = t;
+        const angle = (t * 0.55) % (Math.PI * 2);
+        hand.rotation.z = angle;
+        routines.forEach((r) => {
+          const crossed = lastAngle <= angle ? r.a > lastAngle && r.a <= angle : r.a > lastAngle || r.a <= angle;
+          if (crossed) {
+            r.heat = 1;
+            launch(r);
+          }
+          r.heat = Math.max(0, r.heat - dt * 0.9);
+          r.node.material.emissiveIntensity = r.heat * 1.2;
+          r.node.scale.setScalar(1 + r.heat * 0.4);
+          r.node.rotation.set(t * 0.6, t * 0.8, 0);
+        });
+        lastAngle = angle;
+        packets.forEach((p) => {
+          if (p.t >= 1) {
+            p.m.material.opacity = 0;
+            return;
+          }
+          p.t = Math.min(1, p.t + dt * 0.6);
+          if (p.t < 0.5) {
+            const u = smooth(p.t / 0.5);
+            p.m.position.copy(p.from).lerp(V(0, 0, 0), u);
+            p.m.material.color.setHex(C.amber);
+            p.m.material.opacity = 1;
+            if (p.t + dt * 0.6 >= 0.5) pulse = 1;
+          } else {
+            const u = smooth((p.t - 0.5) / 0.5);
+            p.m.position.set(0, 0, 0).lerp(p.out, u);
+            p.m.material.color.setHex(C.green);
+            p.m.material.opacity = 1 - u;
+          }
+        });
+        pulse = Math.max(0, pulse - dt * 1.5);
+        core.rotation.y = t * 0.5;
+        core.rotation.x = Math.sin(t * 0.4) * 0.3;
+        core.scale.setScalar(1 + pulse * 0.25);
+        core.material.emissiveIntensity = 0.5 + pulse * 1.5;
+        g.rotation.y = Math.sin(t * 0.2) * 0.25 + 0.2;
+        g.scale.setScalar(0.82 + 0.18 * a);
+      };
+    })(islands[3]);
+
+    // ── 4 · Carrusel de proyectos ─────────────────────────────────────
     let galleryP = 0;
     (function buildCarousel(island) {
       const g = island.group;
@@ -443,9 +553,9 @@
         });
         g.scale.setScalar(0.82 + 0.18 * a);
       };
-    })(islands[3]);
+    })(islands[4]);
 
-    // ── 4 · Hélice de trayectoria ─────────────────────────────────────
+    // ── 5 · Hélice de trayectoria ─────────────────────────────────────
     (function buildHelix(island) {
       const g = island.group;
       const n = 56;
@@ -489,9 +599,9 @@
         });
         g.scale.setScalar(0.8 + 0.2 * a);
       };
-    })(islands[4]);
+    })(islands[5]);
 
-    // ── 5 · Monedas: costo empleado vs. contratista ───────────────────
+    // ── 6 · Monedas: costo empleado vs. contratista ───────────────────
     (function buildCoins(island) {
       const g = island.group;
       const coinGeo = new THREE.CylinderGeometry(1, 1, 0.2, 48);
@@ -539,9 +649,9 @@
         });
         g.rotation.y = Math.sin(t * 0.3) * 0.4 + 0.3;
       };
-    })(islands[5]);
+    })(islands[6]);
 
-    // ── 6 · Oleoducto / proceso ───────────────────────────────────────
+    // ── 7 · Oleoducto / proceso ───────────────────────────────────────
     (function buildPipeline(island) {
       const g = island.group;
       const curve = new THREE.CatmullRomCurve3([
@@ -595,9 +705,9 @@
         g.rotation.y = -0.35 + Math.sin(t * 0.18) * 0.15;
         g.scale.setScalar(0.85 + 0.15 * a);
       };
-    })(islands[6]);
+    })(islands[7]);
 
-    // ── 7 · Globo de contacto ─────────────────────────────────────────
+    // ── 8 · Globo de contacto ─────────────────────────────────────────
     (function buildGlobe(island) {
       const g = island.group;
       const R = 3.6;
@@ -648,7 +758,7 @@
         orbit.rotation.z = t * 0.2;
         g.scale.setScalar(0.8 + 0.2 * a);
       };
-    })(islands[7]);
+    })(islands[8]);
 
     // ── Cámara ────────────────────────────────────────────────────────
     let progress = 0;

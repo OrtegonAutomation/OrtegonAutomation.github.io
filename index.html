@@ -61,11 +61,12 @@
         <a class="is-active" href="#top"><span>01</span>Inicio</a>
         <a href="#value"><span>02</span>Valor</a>
         <a href="#automation"><span>03</span>Servicios</a>
-        <a href="#featured"><span>04</span>Proyectos</a>
-        <a href="#experience"><span>05</span>Trayectoria</a>
-        <a href="#roi"><span>06</span>Costos</a>
-        <a href="#process"><span>07</span>Proceso</a>
-        <a href="#contact"><span>08</span>Contacto</a>
+        <a href="#agents"><span>04</span>Agentes</a>
+        <a href="#featured"><span>05</span>Proyectos</a>
+        <a href="#experience"><span>06</span>Trayectoria</a>
+        <a href="#roi"><span>07</span>Costos</a>
+        <a href="#process"><span>08</span>Proceso</a>
+        <a href="#contact"><span>09</span>Contacto</a>
       </nav>
 
       <div class="rail-meter" aria-hidden="true"><b id="rail-meter"></b></div>
@@ -282,12 +283,119 @@
         </div>
       </section>
 
-      <!-- 04 · PROYECTOS (galería horizontal 3D) -->
-      <section class="gallery" id="featured" data-scene="3" data-title="Proyectos">
+      <!-- 04 · AGENTES -->
+      <section class="agents-section band" id="agents" data-scene="3" data-title="Agentes">
+        <div class="section-heading" data-depth>
+          <p class="eyebrow" data-reveal>04 · Automatización agéntica</p>
+          <h2 data-reveal style="--i: 1">Agentes de IA que hacen <b>trabajo corporativo</b>, con rutinas propias</h2>
+          <p data-reveal style="--i: 2">
+            Implemento agentes que no esperan a que alguien les escriba: se despiertan a su hora, revisan los sistemas,
+            hacen la tarea y avisan solo cuando hace falta una persona. El trabajo de un analista de soporte, con un costo
+            de operación del orden de una suscripción de IA.
+          </p>
+        </div>
+
+        <div class="agents-layout">
+          <div class="agent-console" data-reveal="card" aria-label="Ejemplo de rutinas de un agente">
+            <header class="console-head">
+              <span class="console-dot" aria-hidden="true"></span>
+              <p>agente-operaciones</p>
+              <span class="console-state" id="agent-state">en ejecución</span>
+            </header>
+            <ol class="routine-list" id="routine-list">
+              <li>
+                <time>06:30 · L–V</time>
+                <div><b>Resumen operativo</b><span>Lee backlog y órdenes en SAP, arma el brief y lo envía a la jefatura.</span></div>
+                <i aria-hidden="true"></i>
+              </li>
+              <li>
+                <time>Cada hora</time>
+                <div><b>Vigilancia de alertas</b><span>Revisa telemetría y alertas predictivas, clasifica y abre aviso si aplica.</span></div>
+                <i aria-hidden="true"></i>
+              </li>
+              <li>
+                <time>Al llegar un correo</time>
+                <div><b>Facturas y soportes</b><span>Extrae datos con OCR, valida contra reglas y registra en el sistema.</span></div>
+                <i aria-hidden="true"></i>
+              </li>
+              <li>
+                <time>Fin de reunión</time>
+                <div><b>Acta y compromisos</b><span>Transcribe, resume con la plantilla del área y deja PDF y DOCX en Drive.</span></div>
+                <i aria-hidden="true"></i>
+              </li>
+              <li>
+                <time>Viernes 16:00</time>
+                <div><b>Informe semanal</b><span>Consolida indicadores, redacta hallazgos y los publica para el comité.</span></div>
+                <i aria-hidden="true"></i>
+              </li>
+            </ol>
+            <div class="console-log" aria-hidden="true">
+              <p id="agent-log">› esperando la siguiente rutina…</p>
+            </div>
+          </div>
+
+          <div class="agents-side">
+            <div class="agent-compare" data-reveal="left" style="--i: 1">
+              <div class="compare-row compare-row--head">
+                <span></span>
+                <b>Analista dedicado</b>
+                <b>Agente con rutinas</b>
+              </div>
+              <div class="compare-row">
+                <span>Disponibilidad</span>
+                <p>8 h, 5 días</p>
+                <p>24/7, por horario o evento</p>
+              </div>
+              <div class="compare-row">
+                <span>Costo mensual</span>
+                <p>Salario + carga prestacional</p>
+                <p>Consumo del modelo + servidor</p>
+              </div>
+              <div class="compare-row">
+                <span>Volumen</span>
+                <p>Crece con más personas</p>
+                <p>Crece casi sin costo marginal</p>
+              </div>
+              <div class="compare-row">
+                <span>Trazabilidad</span>
+                <p>Según disciplina de cada quien</p>
+                <p>Bitácora de cada acción</p>
+              </div>
+            </div>
+
+            <ul class="agent-traits">
+              <li data-reveal="flip" style="--i: 2">
+                <h3>Herramientas reales</h3>
+                <p>Correo, SAP, SharePoint, Sheets, Telegram, Microsoft Graph y APIs propias. El agente actúa, no solo conversa.</p>
+              </li>
+              <li data-reveal="flip" style="--i: 3">
+                <h3>Humano en el ciclo</h3>
+                <p>Las acciones sensibles piden aprobación. El agente propone; la persona responsable decide.</p>
+              </li>
+              <li data-reveal="flip" style="--i: 4">
+                <h3>Memoria del proceso</h3>
+                <p>Reglas, plantillas y casos anteriores del área, para responder con el criterio de la empresa.</p>
+              </li>
+              <li data-reveal="flip" style="--i: 5">
+                <h3>Corre en su infraestructura</h3>
+                <p>n8n y servicios propios en un servidor de la empresa, con los modelos que elija: Gemini, OpenAI u otros.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="agents-proof" data-reveal>
+          Ya en uso: <b>OCR Operativo</b> (bot que digitaliza registros de fallas y responde consultas),
+          <b>Minutia</b> (actas automáticas), <b>Viáticos OCR</b> y la línea de <b>agentes accionables</b> que lidero en IDC.
+        </p>
+      </section>
+
+      <!-- 05 · PROYECTOS (galería horizontal 3D) -->
+      <section class="gallery" id="featured" data-scene="4" data-title="Proyectos">
         <div class="gallery-pin">
           <header class="gallery-head">
             <div>
-              <p class="eyebrow">04 · Proyectos destacados</p>
+              <p class="eyebrow">05 · Proyectos destacados</p>
               <h2>Sistemas en <b>operación real</b></h2>
             </div>
             <p class="gallery-hint">
@@ -304,7 +412,7 @@
       </section>
 
       <!-- ARCHIVO -->
-      <section class="archive-section band" id="archive" data-scene="3" data-title="Proyectos">
+      <section class="archive-section band" id="archive" data-scene="4" data-title="Proyectos">
         <div class="section-heading" data-depth>
           <p class="eyebrow" data-reveal>Repositorio completo</p>
           <h2 data-reveal style="--i: 1">Públicos y <b>privados</b>: todo lo que he construido</h2>
@@ -330,9 +438,9 @@
       </section>
 
       <!-- 05 · TRAYECTORIA -->
-      <section class="experience-section band" id="experience" data-scene="4" data-title="Trayectoria">
+      <section class="experience-section band" id="experience" data-scene="5" data-title="Trayectoria">
         <div class="section-heading" data-depth>
-          <p class="eyebrow" data-reveal>05 · Trayectoria</p>
+          <p class="eyebrow" data-reveal>06 · Trayectoria</p>
           <h2 data-reveal style="--i: 1">Ingeniería, operación y software en la <b>misma conversación</b></h2>
           <p data-reveal style="--i: 2">
             Ingeniero de Petróleos con cinco años entre operación energética, confiabilidad, mantenimiento e inventarios.
@@ -391,7 +499,7 @@
       </section>
 
       <!-- STACK -->
-      <section class="stack-section" id="stack" data-scene="4" data-title="Trayectoria">
+      <section class="stack-section" id="stack" data-scene="5" data-title="Trayectoria">
         <div class="section-heading section-heading--center" data-depth>
           <p class="eyebrow" data-reveal>Stack</p>
           <h2 data-reveal style="--i: 1">Herramientas para convertir operación en <b>sistemas</b></h2>
@@ -423,9 +531,9 @@
       </section>
 
       <!-- 06 · COSTOS -->
-      <section class="roi-section band" id="roi" data-scene="5" data-title="Costos">
+      <section class="roi-section band" id="roi" data-scene="6" data-title="Costos">
         <div class="section-heading" data-depth>
-          <p class="eyebrow" data-reveal>06 · Calculadora</p>
+          <p class="eyebrow" data-reveal>07 · Calculadora</p>
           <h2 data-reveal style="--i: 1">El mismo perfil, <b>menos costo</b> para la empresa</h2>
           <p data-reveal style="--i: 2">
             Un salario nunca es lo que cuesta un empleado. Sobre él van prestaciones sociales, seguridad social del
@@ -586,9 +694,9 @@
       </section>
 
       <!-- 07 · PROCESO -->
-      <section class="process-section band" id="process" data-scene="6" data-title="Proceso">
+      <section class="process-section band" id="process" data-scene="7" data-title="Proceso">
         <div class="section-heading" data-depth>
-          <p class="eyebrow" data-reveal>07 · Proceso</p>
+          <p class="eyebrow" data-reveal>08 · Proceso</p>
           <h2 data-reveal style="--i: 1">Cómo trabajo, para que nadie <b>compre a ciegas</b></h2>
           <p data-reveal style="--i: 2">
             Ninguna empresa quiere firmar un contrato largo por algo que todavía no ha visto funcionar. Por eso el riesgo
@@ -645,7 +753,7 @@
       </section>
 
       <!-- MODALIDADES -->
-      <section class="packages-section" id="packages" data-scene="6" data-title="Proceso">
+      <section class="packages-section" id="packages" data-scene="7" data-title="Proceso">
         <div class="section-heading section-heading--center" data-depth>
           <p class="eyebrow" data-reveal>Modalidades</p>
           <h2 data-reveal style="--i: 1">Formas de <b>trabajar juntos</b></h2>
@@ -695,9 +803,9 @@
       </section>
 
       <!-- 08 · CONTACTO -->
-      <section class="contact-section" id="contact" data-scene="7" data-title="Contacto">
+      <section class="contact-section" id="contact" data-scene="8" data-title="Contacto">
         <div class="contact-inner">
-          <p class="eyebrow" data-reveal>08 · Contacto</p>
+          <p class="eyebrow" data-reveal>09 · Contacto</p>
           <h2 data-reveal="zoom" style="--i: 1">Si tu operación necesita menos trabajo manual y más <b>sistemas útiles</b>, conversemos.</h2>
           <div class="contact-actions" data-reveal style="--i: 2">
             <a class="primary-action magnetic" href="https://www.linkedin.com/in/camiloandresortegon" target="_blank" rel="noreferrer">LinkedIn <b aria-hidden="true">↗</b></a>
