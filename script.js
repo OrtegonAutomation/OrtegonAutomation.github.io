@@ -49,10 +49,9 @@ const featuredProjects = [
     repo: "SIGMA",
     category: "Mantenimiento industrial",
     visibility: "private",
-    demo: "https://sigma-three-topaz.vercel.app",
     summary:
       "Evolución web de Power Apps para órdenes de mantenimiento: KPIs de cumplimiento y backlog, consulta de OTs y acta mensual en PDF lista para firma.",
-    metrics: ["Usuarios externos sin licencia", "Acta PDF automática", "Responsive"],
+    metrics: ["Usuarios externos sin licencia", "Acta PDF automática", "Multi-dispositivo"],
     stack: ["Next.js", "Tailwind", "Recharts", "jsPDF", "Graph API"],
   },
   {
@@ -121,13 +120,6 @@ const privateArchive = [
       "Lee exportes de SAP PM en el navegador con un Web Worker, los normaliza en tablas consultables y los exporta listos para análisis.",
   },
   {
-    name: "Presentación Jagüey 3D",
-    language: "JavaScript",
-    group: "industrial",
-    description:
-      "Presentación ejecutiva interactiva con escena Three.js para un plan de confiabilidad y eficiencia energética en una estación de bombeo.",
-  },
-  {
     name: "HireMind",
     language: "JavaScript",
     group: "ai",
@@ -140,7 +132,7 @@ const privateArchive = [
     language: "C# · Python",
     group: "ai",
     description:
-      "Siete líneas de analítica predictiva gestionadas como Product Owner (Aspen Mtell, agentes, FIFO, OCR, vibración, energía) con documentación PMI y ADRs.",
+      "Líneas de analítica predictiva gestionadas como Product Owner (Aspen Mtell, agentes, FIFO, OCR, vibración, energía) con documentación PMI y ADRs.",
   },
   {
     name: "Portafolio de 25 PoCs",
@@ -166,16 +158,13 @@ const privateArchive = [
 /* Respaldo si la API pública de GitHub no responde. */
 const publicFallback = [
   { name: "petrokit", language: "Python", description: "Biblioteca Python para ingeniería de producción de hidrocarburos." },
-  { name: "EDAHR", language: "TypeScript", description: "Experiencia web pública para análisis y reporte de información operativa." },
   { name: "ih01-sap", language: "HTML", description: "Interfaz de consulta y soporte para el flujo SAP IH01 dentro de procesos técnicos." },
   { name: "Modelo-Heuris", language: "Python", description: "Modelo analítico con fases de generación sintética, limpieza, entrenamiento y evaluación." },
-  { name: "presentaciones", language: "HTML", description: "Presentaciones y entregables visuales de proyectos." },
   { name: "hiremindDev", language: "JavaScript", description: "Repositorio de desarrollo para la evolución técnica de HireMind." },
-  { name: "OrtegonAutomation.github.io", language: "JavaScript", description: "Este portafolio: escena 3D en tiempo real y transiciones guiadas por scroll." },
 ];
 
 const publicDescriptions = Object.fromEntries(publicFallback.map((r) => [r.name.toLowerCase(), r.description]));
-const hiddenPublic = new Set(["skills-introduction-to-github"]);
+const hiddenPublic = new Set(["skills-introduction-to-github", "edahr", "presentaciones", "ortegonautomation.github.io"]);
 
 const categoryLabels = {
   all: "Todos",
@@ -573,6 +562,96 @@ function bindMagnetic() {
   });
 }
 
+
+/* ── Héroe: palabra rotativa en 3D ──────────────────────────────── */
+function bindRotator() {
+  const words = $$(".rotator b");
+  if (!words.length) return;
+  let i = 0;
+  words[0].classList.add("is-active");
+  if (prefersReduced) return;
+  setInterval(() => {
+    const prev = words[i];
+    i = (i + 1) % words.length;
+    prev.classList.remove("is-active");
+    prev.classList.add("is-leaving");
+    words[i].classList.remove("is-leaving");
+    words[i].classList.add("is-active");
+    setTimeout(() => prev.classList.remove("is-leaving"), 900);
+  }, 2600);
+}
+
+/* ── Valor: mazo 3D guiado por scroll ───────────────────────────── */
+const valueDeck = { section: null, cards: [], index: [], count: null, last: -1 };
+
+function measureValueDeck() {
+  const section = valueDeck.section;
+  if (!section) return;
+  if (prefersReduced) {
+    section.classList.add("is-static");
+    section.style.height = "";
+    return;
+  }
+  // Cada tarjeta ocupa ~65% de la altura de pantalla de recorrido
+  section.style.height = `${window.innerHeight * (1 + (valueDeck.cards.length - 1) * 0.65)}px`;
+}
+
+function updateValueDeck(vh) {
+  const section = valueDeck.section;
+  if (!section || prefersReduced) return;
+  const rect = section.getBoundingClientRect();
+  if (rect.bottom < -vh || rect.top > vh * 2) return;
+  const total = rect.height - vh;
+  const p = total > 0 ? clamp(-rect.top / total, 0, 1) : 0;
+  const n = valueDeck.cards.length;
+  const k = p * (n - 1);
+
+  valueDeck.cards.forEach((card, i) => {
+    const d = i - k;
+    // Saliente: sube, gira y pasa junto a la cámara desvaneciéndose rápido.
+    // Entrantes: apiladas detrás, más oscuras cuanto más lejos.
+    const out = clamp(-d, 0, 1);
+    const behind = clamp(d, 0, n);
+    const x = -out * 40;
+    const y = -behind * 26 - out * 140;
+    const z = -behind * 150 + out * 260;
+    const rx = out * 18;
+    const ry = out * 24 + behind * -4;
+    card.style.transform = `translate3d(${x}%, ${y}px, ${z}px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+    card.style.opacity = String(d < 0 ? clamp(1 - out * 2.4, 0, 1) : clamp(1 - behind * 0.3, 0, 1));
+    card.style.visibility = d < -0.6 || d > 3.5 ? "hidden" : "";
+    card.style.zIndex = String(100 - Math.round(Math.abs(d) * 10));
+    card.style.filter = behind > 0.05 ? `brightness(${clamp(1 - behind * 0.25, 0.4, 1)})` : "";
+  });
+
+  const active = clamp(Math.round(k), 0, n - 1);
+  if (active !== valueDeck.last) {
+    valueDeck.last = active;
+    valueDeck.index.forEach((li, i) => {
+      li.classList.toggle("is-active", i === active);
+      li.classList.toggle("is-past", i < active);
+    });
+    if (valueDeck.count) valueDeck.count.textContent = String(active + 1).padStart(2, "0");
+  }
+}
+
+/* ── Servicios: la fila más cercana al centro se enciende ───────── */
+let serviceRows = [];
+
+function updateServices(vh) {
+  serviceRows.forEach((row) => {
+    const r = row.getBoundingClientRect();
+    if (r.bottom < -100 || r.top > vh + 100) {
+      row.style.setProperty("--a", "0");
+      return;
+    }
+    const center = r.top + r.height / 2;
+    const dist = Math.abs(center - vh * 0.5) / (r.height * 1.15);
+    const a = prefersReduced ? 1 : clamp(1 - dist, 0, 1);
+    row.style.setProperty("--a", (a * a * (3 - 2 * a)).toFixed(3));
+  });
+}
+
 /* ── Motor de scroll ────────────────────────────────────────────── */
 const motion = {
   world: null,
@@ -739,6 +818,8 @@ function onFrame() {
   document.documentElement.style.setProperty("--hero", hero.toFixed(3));
 
   const galleryP = updateGallery(vh);
+  updateValueDeck(vh);
+  updateServices(vh);
   updateProcess();
   updateTimeline(vh);
   updateDepth(vh);
@@ -764,6 +845,11 @@ function initMotion() {
   motion.processItems = $$(".process-step");
   motion.timeline = $("#timeline");
   motion.depthEls = $$("[data-depth]");
+  valueDeck.section = $("#value");
+  valueDeck.cards = $$("#value-deck .value-card");
+  valueDeck.index = $$("#value-index li");
+  valueDeck.count = $("#value-count");
+  serviceRows = $$(".service-row");
 
   const navTargets = new Set($$(".rail-nav a").map((a) => a.getAttribute("href").slice(1)));
   let lastNav = "top";
@@ -774,11 +860,13 @@ function initMotion() {
   });
 
   measureGallery();
+  measureValueDeck();
   window.addEventListener("scroll", requestFrame, { passive: true });
   window.addEventListener(
     "resize",
     () => {
       measureGallery();
+      measureValueDeck();
       requestFrame();
     },
     { passive: true }
@@ -1221,6 +1309,7 @@ function init() {
   bindRoiCalculator();
   bindMobileNav();
   bindAgentConsole();
+  bindRotator();
   bindCounters();
   bindTilt();
   bindMagnetic();
