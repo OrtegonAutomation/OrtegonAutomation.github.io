@@ -1,518 +1,846 @@
+"use strict";
+
+/* ── Datos ────────────────────────────────────────────────────────
+ * Los proyectos privados se describen sin enlazar el código (son de
+ * clientes u operación interna). Solo se enlaza lo que es público:
+ * repositorios abiertos o demos desplegadas.
+ */
 const profileConfig = {
   username: "OrtegonAutomation",
   name: "Camilo Andres Ortegon Cuevas",
   locationFallback: "Bogotá, Colombia",
   githubUrl: "https://github.com/OrtegonAutomation",
-  linkedinUrl: "https://www.linkedin.com/in/camiloandresortegon",
   avatarUrl: "https://avatars.githubusercontent.com/u/231487489?v=4",
-  featuredRepos: [
-    {
-      name: "petrokit",
-      category: "Biblioteca Python",
-      group: "data",
-      summary:
-        "Librería abierta para análisis de producción y transporte de hidrocarburos, con modelos IPR, VLP, flowlines y análisis nodal.",
-      impact:
-        "Convierte cálculos técnicos de ingeniería en una base reutilizable, documentada y verificable para análisis operativo.",
-      stack: ["Python", "Ingeniería", "Tests", "Docs"],
-    },
-    {
-      name: "SIGMA",
-      category: "Mantenimiento industrial",
-      group: "industrial",
-      summary:
-        "Plataforma web para modernizar la gestión de órdenes de mantenimiento, KPIs, backlog, actas y reportes de desempeño.",
-      impact:
-        "Lleva procesos de mantenimiento desde herramientas tradicionales hacia una experiencia web con indicadores y trazabilidad.",
-      stack: ["Next.js", "Power BI", "Microsoft Graph", "PDF"],
-    },
-    {
-      name: "CronogramaGreenLog",
-      category: "Control de proyectos",
-      group: "industrial",
-      summary:
-        "Dashboard cliente y panel administrativo para seguimiento ambiental con base de datos en tiempo real y reportes bajo demanda.",
-      impact:
-        "Transforma el control de avance en una operación consultable, actualizable y lista para comunicación ejecutiva.",
-      stack: ["HTML", "Supabase", "ExcelJS", "Python"],
-    },
-    {
-      name: "FIFOImplementation",
-      category: "Sistema desktop",
-      group: "desktop",
-      summary:
-        "Aplicación WPF para administrar archivos de datos con estrategia FIFO, monitoreo de almacenamiento y trazabilidad de borrado.",
-      impact:
-        "Automatiza retención, limpieza y auditoría de archivos para servidores o activos con límites operativos de almacenamiento.",
-      stack: ["C#", ".NET", "WPF", "SQLite"],
-    },
-    {
-      name: "idc-fieldsense",
-      category: "Operación de campo",
-      group: "industrial",
-      summary:
-        "Sistema con web admin, integración a Hostinger API y pipeline APK para habilitar captura y gestión de información en campo.",
-      impact:
-        "Conecta administración web, despliegue móvil e infraestructura para que la operación capture datos donde ocurren.",
-      stack: ["JavaScript", "Flutter", "API", "APK"],
-    },
-    {
-      name: "HIVEStrategy",
-      category: "Transformación RH",
-      group: "web",
-      summary:
-        "Plan y arquitectura para migrar una herramienta de Recursos Humanos desde Power Apps hacia una aplicación web moderna.",
-      impact:
-        "Aplica transformación digital a procesos internos con autenticación Microsoft, roles, Dataverse y flujos de aprobación.",
-      stack: ["React", "Vite", "Azure AD", "Dataverse"],
-    },
-  ],
 };
 
-const fallbackDescriptions = {
-  "OrtegonAutomation.github.io":
-    "Portafolio personal publicado en GitHub Pages para presentar proyectos de automatización y transformación digital.",
-  EDAHR:
-    "Experiencia web pública vinculada a análisis, reporte o estructuración de información operativa.",
-  "ih01-sap":
-    "Interfaz orientada a consulta o soporte de flujo SAP IH01 dentro de procesos técnicos.",
-  Proyectos:
-    "Repositorio C# para ejercicios, prototipos y componentes de aprendizaje técnico.",
-  Greenlog:
-    "Producto web relacionado con gestión GreenLog y organización de flujos operativos.",
-  "ava-website":
-    "Sitio o producto web construido con Next.js para una experiencia digital moderna.",
-  EDARHROcensa:
-    "Aplicación web en TypeScript/Vite para flujos de información y operación.",
-  Hiremind:
-    "Analizador automático de hojas de vida orientado a reducir revisión manual en selección.",
-  hiremindDev:
-    "Repositorio de desarrollo para evolución técnica de la línea Hiremind.",
-  presentaciones:
-    "Repositorio HTML para presentaciones, entregables visuales y comunicación de proyectos.",
-  "Modelo-Heuris":
-    "Modelo analítico en Python con fases de generación sintética, limpieza, entrenamiento y evaluación.",
-};
+const featuredProjects = [
+  {
+    name: "IDC FieldSense",
+    repo: "idc-fieldsense",
+    category: "Operación de campo",
+    visibility: "private",
+    summary:
+      "Plataforma para capturar información donde ocurre la operación: app móvil Flutter, consola web de administración y API en VPS con extracción OCR por IA.",
+    metrics: ["App + web + API", "OCR con Gemini", "APK firmado en CI"],
+    stack: ["Flutter", "Node.js", "Supabase", "Gemini", "GitHub Actions"],
+  },
+  {
+    name: "FIFO Cleanup",
+    repo: "FIFOImplementation",
+    category: "Sistema desktop · En producción",
+    visibility: "private",
+    summary:
+      "Gestión FIFO del almacenamiento de servidores de monitoreo industrial: inventario, simulación, ejecución y bitácora auditable con alertas multicanal.",
+    metrics: ["500 GB en < 60 s", "Hasta 5M archivos", "82/82 pruebas"],
+    stack: ["C#", ".NET 8", "WPF", "MVVM", "SQLite"],
+  },
+  {
+    name: "OCR Operativo",
+    repo: "Proyectos",
+    category: "Agente IA · Industria azucarera",
+    visibility: "private",
+    summary:
+      "Bot de Telegram que convierte fotos de registros de fallas en datos estructurados y responde consultas en lenguaje natural citando la evidencia real.",
+    metrics: ["OCR en < 40 s", "24 nodos n8n", "54/54 pruebas"],
+    stack: ["n8n", "Gemini Vision", "Telegram", "Google Sheets"],
+  },
+  {
+    name: "SIGMA",
+    repo: "SIGMA",
+    category: "Mantenimiento industrial",
+    visibility: "private",
+    demo: "https://sigma-three-topaz.vercel.app",
+    summary:
+      "Evolución web de Power Apps para órdenes de mantenimiento: KPIs de cumplimiento y backlog, consulta de OTs y acta mensual en PDF lista para firma.",
+    metrics: ["Usuarios externos sin licencia", "Acta PDF automática", "Responsive"],
+    stack: ["Next.js", "Tailwind", "Recharts", "jsPDF", "Graph API"],
+  },
+  {
+    name: "Viáticos OCR",
+    repo: "facturas-viaticos",
+    category: "PWA · Finanzas de campo",
+    visibility: "private",
+    summary:
+      "El equipo de campo fotografía la factura, una Edge Function la lee con Gemini Flash y el administrador gestiona saldos y notificaciones desde un panel.",
+    metrics: ["Cámara → dato", "RLS por usuario", "Instalable (PWA)"],
+    stack: ["React", "Vite", "Supabase", "Gemini", "Resend"],
+  },
+  {
+    name: "Minutia",
+    repo: "minutia",
+    category: "Productividad · IA",
+    visibility: "private",
+    summary:
+      "Actas de reunión automáticas: la app graba, Whisper transcribe, un modelo resume según la plantilla y el PDF y DOCX llegan a Google Drive.",
+    metrics: ["Audio → acta", "Plantillas por reunión", "PDF + DOCX"],
+    stack: ["Expo", "Node.js", "n8n", "Whisper", "OpenAI"],
+  },
+  {
+    name: "VCSTR",
+    repo: "VCSTR",
+    category: "Talento humano · ATS",
+    visibility: "private",
+    summary:
+      "Sistema de vacantes y candidatos con autenticación dual (externos y SSO corporativo), datos en Dataverse y evaluación de hojas de vida con IA.",
+    metrics: ["SSO + externos", "Criterios por vacante", "Análisis de CV con IA"],
+    stack: ["Next.js", "Node.js", "Dataverse", "Entra ID", "Gemini"],
+  },
+  {
+    name: "PetroKit",
+    repo: "petrokit",
+    category: "Biblioteca Python · Abierta",
+    visibility: "public",
+    summary:
+      "Librería para ingeniería de producción y transporte de hidrocarburos: curvas IPR y VLP, pérdidas en flowlines y análisis nodal reproducible.",
+    metrics: ["IPR · VLP · Nodal", "Probada con CI", "Licencia MIT"],
+    stack: ["Python", "NumPy", "Pytest", "Docs"],
+  },
+];
 
-const languageLabels = {
-  csharp: "C#",
-  css: "CSS",
-  html: "HTML",
-  javascript: "JavaScript",
-  jupyter: "Jupyter Notebook",
-  python: "Python",
-  typescript: "TypeScript",
-};
+/* Repos privados que no están en la galería pero sí en el archivo. */
+const privateArchive = [
+  {
+    name: "HIVEStrategy",
+    language: "TypeScript",
+    group: "web",
+    description:
+      "Arquitectura y plan para migrar una herramienta de Recursos Humanos desde Power Apps a React con Azure AD, roles, Dataverse y aprobaciones secuenciales.",
+  },
+  {
+    name: "Guardianes del Conocimiento",
+    language: "TypeScript",
+    group: "web",
+    description:
+      "Plataforma para priorizar cargos críticos por votación de criticidad y esfuerzo, con frontend estático y backend en VPS conectado a Dataverse.",
+  },
+  {
+    name: "Extractor SAP PM Web",
+    language: "TypeScript",
+    group: "industrial",
+    description:
+      "Lee exportes de SAP PM en el navegador con un Web Worker, los normaliza en tablas consultables y los exporta listos para análisis.",
+  },
+  {
+    name: "Presentación Jagüey 3D",
+    language: "JavaScript",
+    group: "industrial",
+    description:
+      "Presentación ejecutiva interactiva con escena Three.js para un plan de confiabilidad y eficiencia energética en una estación de bombeo.",
+  },
+  {
+    name: "HireMind",
+    language: "JavaScript",
+    group: "ai",
+    url: "https://hiremind.site",
+    linkLabel: "Sitio",
+    description: "Asistente de carrera con IA que analiza hojas de vida y sugiere mejoras frente a una vacante objetivo.",
+  },
+  {
+    name: "Portafolio IDC 2026",
+    language: "C# · Python",
+    group: "ai",
+    description:
+      "Siete líneas de analítica predictiva gestionadas como Product Owner (Aspen Mtell, agentes, FIFO, OCR, vibración, energía) con documentación PMI y ADRs.",
+  },
+  {
+    name: "Portafolio de 25 PoCs",
+    language: "Python",
+    group: "data",
+    description:
+      "Catálogo de pruebas de concepto reproducibles para energía: mantenimiento predictivo, integridad de ductos, emisiones, SAP PM y copilotos operativos.",
+  },
+  {
+    name: "AVA Website",
+    language: "TypeScript",
+    group: "web",
+    description: "Sitio corporativo multilenguaje en Next.js con despliegue continuo y SEO técnico.",
+  },
+  {
+    name: "Flujo Plantas",
+    language: "Power Automate",
+    group: "data",
+    description: "Asignación semanal automática de tareas desde Excel en SharePoint con notificaciones por correo.",
+  },
+];
+
+/* Respaldo si la API pública de GitHub no responde. */
+const publicFallback = [
+  { name: "petrokit", language: "Python", description: "Biblioteca Python para ingeniería de producción de hidrocarburos." },
+  { name: "EDAHR", language: "TypeScript", description: "Experiencia web pública para análisis y reporte de información operativa." },
+  { name: "ih01-sap", language: "HTML", description: "Interfaz de consulta y soporte para el flujo SAP IH01 dentro de procesos técnicos." },
+  { name: "Modelo-Heuris", language: "Python", description: "Modelo analítico con fases de generación sintética, limpieza, entrenamiento y evaluación." },
+  { name: "presentaciones", language: "HTML", description: "Presentaciones y entregables visuales de proyectos." },
+  { name: "hiremindDev", language: "JavaScript", description: "Repositorio de desarrollo para la evolución técnica de HireMind." },
+  { name: "OrtegonAutomation.github.io", language: "JavaScript", description: "Este portafolio: escena 3D en tiempo real y transiciones guiadas por scroll." },
+];
+
+const publicDescriptions = Object.fromEntries(publicFallback.map((r) => [r.name.toLowerCase(), r.description]));
+const hiddenPublic = new Set(["skills-introduction-to-github"]);
 
 const categoryLabels = {
   all: "Todos",
   industrial: "Industrial",
+  ai: "IA",
   data: "Datos",
   web: "Web",
   desktop: "Desktop",
-  archive: "Archivo",
+  private: "Privados",
 };
 
-const stackBadgeLabels = {
-  "Power BI": "BI",
-  Python: "Py",
-  Pandas: "Pd",
-  "Scikit-learn": "SK",
-  Jupyter: "Jp",
-  "SQL Server": "SQL",
-  "Power Apps": "PA",
-  "Power Automate": "Au",
-  Azure: "Az",
-  SharePoint: "SP",
-  "Excel / 365": "Ex",
-  "SAP PM / MM": "SAP",
-  "SAP PM/MM": "SAP",
-  JavaScript: "JS",
-  TypeScript: "TS",
-  React: "R",
-  "Next.js": "N",
-  "C# / WPF": "C#",
-  "C#": "C#",
-  ".NET": ".N",
-  Flutter: "Fl",
-  Supabase: "Su",
-  "HTML / CSS": "Hc",
-  SQLite: "SQ",
-  GitHub: "GH",
-  Git: "Git",
-};
+const marqueeItems = [
+  "Power BI", "Python", "Power Automate", "SAP PM", "Dataverse", "Next.js", "C# / .NET", "n8n", "Gemini",
+  "SQL Server", "Flutter", "Supabase", "Aspen Mtell", "Power Apps", "Three.js", "Docker", "Microsoft Graph",
+  "Scikit-learn", "React", "OpenAI", "Expo", "GitHub Actions", "SharePoint", "TypeScript",
+];
 
-const featuredGrid = document.querySelector("#featured-grid");
-const repoGrid = document.querySelector("#repo-grid");
-const repoStatus = document.querySelector("#repo-status");
-const featuredTemplate = document.querySelector("#featured-card-template");
-const repoTemplate = document.querySelector("#repo-card-template");
-const filterButtons = document.querySelectorAll(".filter-button");
-const scrollProgress = document.querySelector("#scroll-progress");
-
-let activeFilter = "all";
-let allOtherRepositories = [];
+/* ── Utilidades ─────────────────────────────────────────────────── */
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 function formatDate(value) {
   if (!value) {
-    return "Sin fecha";
+    return "";
   }
-
-  return new Date(value).toLocaleDateString("es-CO", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });
+  return new Date(value).toLocaleDateString("es-CO", { year: "numeric", month: "short" });
 }
 
-function formatLanguage(language) {
-  if (!language) {
-    return "Repositorio";
-  }
-
-  const normalizedLanguage = language.toLowerCase();
-  return languageLabels[normalizedLanguage] || language;
-}
-
-function getRepositoryDescription(repository) {
-  return (
-    repository.description ||
-    fallbackDescriptions[repository.name] ||
-    "Repositorio público disponible en GitHub."
-  );
-}
-
-function getFeaturedConfig(repositoryName) {
-  return profileConfig.featuredRepos.find(
-    (featuredRepo) => featuredRepo.name.toLowerCase() === repositoryName.toLowerCase()
-  );
-}
-
-function getRepositoryGroup(repository) {
-  const featuredConfig = getFeaturedConfig(repository.name);
-
-  if (featuredConfig) {
-    return featuredConfig.group;
-  }
-
+function getPublicGroup(repository) {
   const name = repository.name.toLowerCase();
   const language = (repository.language || "").toLowerCase();
-
-  if (name.includes("sigma") || name.includes("greenlog") || name.includes("field") || name.includes("sap")) {
-    return "industrial";
-  }
-
-  if (language === "python" || name.includes("modelo") || name.includes("eda")) {
-    return "data";
-  }
-
-  if (language === "c#" || language === "csharp" || name.includes("fifo") || name.includes("proyectos")) {
-    return "desktop";
-  }
-
-  if (["typescript", "javascript", "html", "css"].includes(language)) {
-    return "web";
-  }
-
-  return "archive";
+  if (name.includes("sap") || name.includes("field") || name.includes("sigma")) return "industrial";
+  if (name.includes("hiremind")) return "ai";
+  if (language === "python" || name.includes("modelo") || name.includes("eda")) return "data";
+  if (language === "c#") return "desktop";
+  return "web";
 }
 
-function createChip(text) {
-  const chip = document.createElement("span");
-  chip.className = "chip";
-  chip.textContent = text;
-  return chip;
+/* ── Proyectos destacados ───────────────────────────────────────── */
+function drawScreen(canvas, index, project) {
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  const w = canvas.width;
+  const h = canvas.height;
+  const amber = "#f2b434";
+  const blue = "#648ddc";
+  ctx.clearRect(0, 0, w, h);
+  ctx.strokeStyle = "rgba(239,242,236,0.06)";
+  for (let x = 0; x <= w; x += 28) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+  }
+  for (let y = 0; y <= h; y += 28) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+  }
+  const seed = project.name.length * 7 + index * 13;
+  const variant = index % 4;
+  ctx.lineWidth = 3;
+  if (variant === 0 || variant === 2) {
+    // Curva + barras
+    for (let k = 0; k < 14; k++) {
+      const bh = 30 + ((seed * (k + 3)) % 120);
+      ctx.fillStyle = k % 5 === 0 ? amber : "rgba(165,175,173,0.28)";
+      ctx.fillRect(30 + k * 36, h - 30 - bh, 20, bh);
+    }
+    ctx.strokeStyle = variant ? blue : amber;
+    ctx.beginPath();
+    for (let k = 0; k <= 30; k++) {
+      const x = 30 + k * 17;
+      const y = 110 - Math.sin(k * 0.42 + index) * 34 - k * 1.6;
+      k ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+    }
+    ctx.stroke();
+  } else if (variant === 1) {
+    // Nodos conectados
+    const pts = Array.from({ length: 11 }, (_, k) => [60 + ((seed * (k + 1) * 37) % (w - 120)), 40 + ((seed * (k + 2) * 53) % (h - 80))]);
+    ctx.strokeStyle = "rgba(100,141,220,0.55)";
+    ctx.lineWidth = 1.5;
+    pts.forEach((p, k) => {
+      const q = pts[(k + 3) % pts.length];
+      ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
+    });
+    pts.forEach((p, k) => {
+      ctx.fillStyle = k % 4 === 0 ? amber : "#eff2ec";
+      ctx.beginPath(); ctx.arc(p[0], p[1], k % 4 === 0 ? 7 : 4, 0, Math.PI * 2); ctx.fill();
+    });
+  } else {
+    // Anillo de progreso + filas
+    ctx.strokeStyle = "rgba(239,242,236,0.12)";
+    ctx.lineWidth = 14;
+    ctx.beginPath(); ctx.arc(130, h / 2, 80, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = amber;
+    ctx.beginPath(); ctx.arc(130, h / 2, 80, -Math.PI / 2, -Math.PI / 2 + Math.PI * 1.6); ctx.stroke();
+    for (let k = 0; k < 6; k++) {
+      ctx.fillStyle = "rgba(165,175,173,0.25)";
+      ctx.fillRect(260, 60 + k * 34, 260, 12);
+      ctx.fillStyle = k % 2 ? blue : amber;
+      ctx.fillRect(260, 60 + k * 34, 80 + ((seed * (k + 1)) % 180), 12);
+    }
+  }
 }
 
-function createStackBadge(label) {
-  const badge = document.createElement("span");
-  badge.className = "stack-badge";
-  badge.textContent = stackBadgeLabels[label] || label.replace(/[^A-Za-z0-9#]/g, "").slice(0, 3).toUpperCase();
-  badge.setAttribute("aria-hidden", "true");
-  badge.title = label;
-  return badge;
-}
+function renderFeatured() {
+  const track = $("#featured-grid");
+  const template = $("#featured-card-template");
+  track.innerHTML = "";
 
-function hydrateStackBadges() {
-  document.querySelectorAll(".stack-item").forEach((item) => {
-    const icon = item.querySelector("img, .stack-ico");
+  featuredProjects.forEach((project, index) => {
+    const card = template.content.firstElementChild.cloneNode(true);
+    card.style.setProperty("--i", index);
+    $(".screen-index", card).textContent = String(index + 1).padStart(2, "0");
+    $(".project-kicker", card).textContent = project.category;
+    const badge = $(".visibility-badge", card);
+    badge.textContent = project.visibility === "public" ? "Público" : "Privado";
+    badge.classList.add(project.visibility === "public" ? "is-public" : "is-private");
+    $("h3", card).textContent = project.name;
+    $(".project-description", card).textContent = project.summary;
 
-    if (!icon) {
-      return;
+    const metrics = $(".project-metrics", card);
+    project.metrics.forEach((metric) => {
+      const li = document.createElement("li");
+      li.textContent = metric;
+      metrics.appendChild(li);
+    });
+
+    const stack = $(".project-stack", card);
+    project.stack.forEach((item) => {
+      const chip = document.createElement("span");
+      chip.className = "chip";
+      chip.textContent = item;
+      stack.appendChild(chip);
+    });
+
+    const link = $(".project-link", card);
+    if (project.visibility === "public") {
+      link.href = `${profileConfig.githubUrl}/${project.repo}`;
+      link.innerHTML = 'Ver repositorio <span aria-hidden="true">↗</span>';
+    } else if (project.demo) {
+      link.href = project.demo;
+      link.innerHTML = 'Ver demo <span aria-hidden="true">↗</span>';
+    } else {
+      link.replaceWith(Object.assign(document.createElement("span"), {
+        className: "project-link is-locked",
+        textContent: "Código bajo confidencialidad",
+      }));
     }
 
-    const label = item.querySelector("span:last-child")?.textContent?.trim() || item.textContent.trim();
-    icon.replaceWith(createStackBadge(label));
+    drawScreen($(".screen-canvas", card), index, project);
+    track.appendChild(card);
   });
+
+  const count = $("#gallery-count");
+  if (count) count.textContent = `01 / ${String(featuredProjects.length).padStart(2, "0")}`;
 }
 
-function setText(selector, value) {
-  const element = document.querySelector(selector);
+/* ── Archivo ────────────────────────────────────────────────────── */
+let activeFilter = "all";
+let archiveItems = [];
 
-  if (element) {
-    element.textContent = value;
-  }
+function buildArchive(publicRepos) {
+  const featuredRepos = new Set(featuredProjects.map((p) => p.repo.toLowerCase()));
+  const privateItems = privateArchive.map((item) => ({
+    name: item.name,
+    language: item.language,
+    description: item.description,
+    group: item.group,
+    visibility: "private",
+    url: item.url || "",
+    linkLabel: item.linkLabel || "",
+    updated: "",
+  }));
+  const publicItems = publicRepos
+    .filter((repo) => !hiddenPublic.has(repo.name.toLowerCase()))
+    .filter((repo) => !featuredRepos.has(repo.name.toLowerCase()))
+    .map((repo) => ({
+      name: repo.name,
+      language: repo.language || "Repositorio",
+      description: repo.description || publicDescriptions[repo.name.toLowerCase()] || "Repositorio público en GitHub.",
+      group: getPublicGroup(repo),
+      visibility: "public",
+      url: repo.html_url || `${profileConfig.githubUrl}/${repo.name}`,
+      linkLabel: "Abrir",
+      updated: repo.updated_at || repo.pushed_at || "",
+    }));
+  archiveItems = [...publicItems, ...privateItems];
 }
 
-function updateProfile(profile) {
-  const avatar = document.querySelector("#profile-avatar");
+function renderArchive() {
+  const grid = $("#repo-grid");
+  const status = $("#repo-status");
+  const template = $("#repo-card-template");
+  grid.innerHTML = "";
 
-  if (avatar) {
-    avatar.src = profile.avatar_url || profileConfig.avatarUrl;
-    avatar.alt = `Foto de perfil de ${profile.name || profileConfig.name}`;
-  }
+  const items = archiveItems.filter((item) => {
+    if (activeFilter === "all") return true;
+    if (activeFilter === "private") return item.visibility === "private";
+    return item.group === activeFilter;
+  });
 
-  setText("#profile-location", profile.location || profileConfig.locationFallback);
-}
+  const privateCount = archiveItems.filter((i) => i.visibility === "private").length + featuredProjects.filter((p) => p.visibility === "private").length;
+  const publicCount = archiveItems.filter((i) => i.visibility === "public").length + 1;
+  status.textContent = `${items.length} visibles · ${publicCount} públicos · ${privateCount} privados · filtro ${categoryLabels[activeFilter]}`;
 
-function renderFeatured(repositoriesByName) {
-  featuredGrid.innerHTML = "";
-
-  profileConfig.featuredRepos.forEach((featuredRepo, index) => {
-    const repository = repositoriesByName.get(featuredRepo.name.toLowerCase());
-    const clone = featuredTemplate.content.firstElementChild.cloneNode(true);
-    const stack = clone.querySelector(".project-stack");
-
-    clone.dataset.group = featuredRepo.group;
-    clone.querySelector(".project-index").textContent = String(index + 1).padStart(2, "0");
-    clone.querySelector(".project-kicker").textContent = featuredRepo.category;
-    clone.querySelector("h3").textContent = repository?.name || featuredRepo.name;
-    clone.querySelector(".project-description").textContent = featuredRepo.summary;
-    clone
-      .querySelector(".project-visual")
-      .classList.add(`visual-${featuredRepo.name.toLowerCase()}`);
-    clone.querySelector(".project-link").href =
-      repository?.html_url || `${profileConfig.githubUrl}/${featuredRepo.name}`;
-
-    featuredRepo.stack.forEach((item) => stack.appendChild(createChip(item)));
-    featuredGrid.appendChild(clone);
+  items.forEach((item, index) => {
+    const card = template.content.firstElementChild.cloneNode(true);
+    card.style.setProperty("--i", index % 6);
+    $(".repo-language", card).textContent = item.language;
+    const badge = $(".visibility-badge", card);
+    badge.textContent = item.visibility === "public" ? "Público" : "Privado";
+    badge.classList.add(item.visibility === "public" ? "is-public" : "is-private");
+    $("h3", card).textContent = item.name;
+    $(".repo-description", card).textContent = item.description;
+    $(".repo-date", card).textContent = item.updated ? `Actualizado ${formatDate(item.updated)}` : categoryLabels[item.group] || "";
+    const link = $(".repo-link", card);
+    if (item.url) {
+      link.href = item.url;
+      link.firstChild.textContent = `${item.linkLabel || "Abrir"} `;
+    } else {
+      link.replaceWith(Object.assign(document.createElement("span"), { className: "text-link is-locked", textContent: "Confidencial" }));
+    }
+    grid.appendChild(card);
   });
 
   observeReveals();
-  bindInteractiveCards();
-}
-
-function getFilteredRepositories() {
-  if (activeFilter === "all") {
-    return allOtherRepositories;
-  }
-
-  return allOtherRepositories.filter((repository) => getRepositoryGroup(repository) === activeFilter);
-}
-
-function renderRepositories() {
-  repoGrid.innerHTML = "";
-
-  const repositories = getFilteredRepositories();
-  const label = categoryLabels[activeFilter] || "Archivo";
-
-  if (!repositories.length) {
-    repoStatus.textContent = `No hay repositorios en la categoría ${label}.`;
-    return;
-  }
-
-  repoStatus.textContent = `${repositories.length} proyectos visibles · filtro ${label}.`;
-
-  for (const repository of repositories) {
-    const group = getRepositoryGroup(repository);
-    const clone = repoTemplate.content.firstElementChild.cloneNode(true);
-
-    clone.dataset.group = group;
-    clone.querySelector(".repo-language").textContent = formatLanguage(repository.language);
-    clone.querySelector(".repo-category").textContent = categoryLabels[group] || "Archivo";
-    clone.querySelector("h3").textContent = repository.name;
-    clone.querySelector(".repo-description").textContent = getRepositoryDescription(repository);
-    clone.querySelector(".repo-date").textContent = `Actualizado ${formatDate(repository.updated_at)}`;
-    clone.querySelector(".repo-link").href = repository.html_url;
-
-    repoGrid.appendChild(clone);
-  }
-
-  observeReveals();
-  bindInteractiveCards();
+  bindTilt();
 }
 
 function bindFilters() {
-  filterButtons.forEach((button) => {
+  $$(".filter-button").forEach((button) => {
     button.addEventListener("click", () => {
       activeFilter = button.dataset.filter;
-
-      filterButtons.forEach((filterButton) => {
-        const isActive = filterButton === button;
-        filterButton.classList.toggle("is-active", isActive);
-        filterButton.setAttribute("aria-pressed", String(isActive));
+      $$(".filter-button").forEach((b) => {
+        const on = b === button;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", String(on));
       });
-
-      renderRepositories();
+      renderArchive();
     });
   });
 }
 
-function observeReveals() {
-  const revealElements = document.querySelectorAll("[data-reveal]:not(.is-visible)");
+async function loadGitHub() {
+  buildArchive(publicFallback);
+  renderArchive();
 
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    revealElements.forEach((element) => element.classList.add("is-visible"));
-    return;
-  }
-
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          revealObserver.unobserve(entry.target);
-        }
-      }
-    },
-    {
-      threshold: 0.18,
-      rootMargin: "0px 0px -8% 0px",
-    }
-  );
-
-  revealElements.forEach((element, index) => {
-    element.style.setProperty("--reveal-delay", `${Math.min(index * 45, 220)}ms`);
-    revealObserver.observe(element);
-  });
-}
-
-function bindInteractiveCards() {
-  document.querySelectorAll(".interactive-card:not([data-pointer-bound])").forEach((card) => {
-    card.dataset.pointerBound = "true";
-
-    card.addEventListener("pointermove", (event) => {
-      const rect = card.getBoundingClientRect();
-      const x = ((event.clientX - rect.left) / rect.width) * 100;
-      const y = ((event.clientY - rect.top) / rect.height) * 100;
-
-      card.style.setProperty("--mx", `${x}%`);
-      card.style.setProperty("--my", `${y}%`);
-    });
-  });
-}
-
-function bindScrollEffects() {
-  let ticking = false;
-
-  const updateScrollState = () => {
-    const scrollTop = window.scrollY;
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = maxScroll > 0 ? (scrollTop / maxScroll) * 100 : 0;
-
-    document.documentElement.style.setProperty("--scroll", String(scrollTop));
-    scrollProgress.style.width = `${progress}%`;
-    ticking = false;
-  };
-
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (!ticking) {
-        window.requestAnimationFrame(updateScrollState);
-        ticking = true;
-      }
-    },
-    { passive: true }
-  );
-
-  updateScrollState();
-}
-
-function bindNavSpy() {
-  const links = [...document.querySelectorAll(".rail-nav a")];
-  const sections = links
-    .map((link) => document.querySelector(link.getAttribute("href")))
-    .filter(Boolean);
-
-  if (!sections.length) {
-    return;
-  }
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-      if (!visible) {
-        return;
-      }
-
-      links.forEach((link) => {
-        link.classList.toggle("is-active", link.getAttribute("href") === `#${visible.target.id}`);
-      });
-    },
-    {
-      threshold: [0.22, 0.36, 0.5],
-      rootMargin: "-18% 0px -55% 0px",
-    }
-  );
-
-  sections.forEach((section) => observer.observe(section));
-}
-
-function bindHeroLayoutMode() {
-  const heroLayout = document.querySelector(".hero-layout");
-
-  if (!heroLayout) {
-    return;
-  }
-
-  const updateHeroMode = () => {
-    const heroWidth = heroLayout.getBoundingClientRect().width;
-    const shouldCompact = heroWidth < 1080;
-    const shouldMedium = heroWidth >= 1080 && heroWidth < 1450;
-
-    heroLayout.classList.toggle("is-compact", shouldCompact);
-    heroLayout.classList.toggle("is-medium", shouldMedium);
-  };
-
-  updateHeroMode();
-
-  if (typeof ResizeObserver !== "undefined") {
-    const observer = new ResizeObserver(() => {
-      updateHeroMode();
-    });
-
-    observer.observe(heroLayout);
-  }
-
-  window.addEventListener("resize", updateHeroMode, { passive: true });
-}
-
-async function loadPortfolio() {
   try {
-    const [profileResponse, repositoriesResponse] = await Promise.all([
+    const [profileResponse, reposResponse] = await Promise.all([
       fetch(`https://api.github.com/users/${profileConfig.username}`),
       fetch(`https://api.github.com/users/${profileConfig.username}/repos?per_page=100&sort=updated`),
     ]);
-
-    if (!profileResponse.ok || !repositoriesResponse.ok) {
-      throw new Error("GitHub API unavailable");
-    }
-
+    if (!profileResponse.ok || !reposResponse.ok) throw new Error("GitHub API");
     const profile = await profileResponse.json();
-    const repositories = await repositoriesResponse.json();
-    const repositoriesByName = new Map(
-      repositories.map((repository) => [repository.name.toLowerCase(), repository])
-    );
-    const featuredNames = new Set(
-      profileConfig.featuredRepos.map((repository) => repository.name.toLowerCase())
-    );
+    const repos = await reposResponse.json();
 
-    allOtherRepositories = repositories.filter(
-      (repository) => !featuredNames.has(repository.name.toLowerCase())
-    );
+    const avatar = $("#profile-avatar");
+    if (avatar && profile.avatar_url) avatar.src = profile.avatar_url;
+    if (profile.location) $("#profile-location").textContent = profile.location;
 
-    updateProfile(profile);
-    renderFeatured(repositoriesByName);
-    renderRepositories();
+    if (Array.isArray(repos) && repos.length) {
+      buildArchive(repos.filter((repo) => !repo.fork));
+      renderArchive();
+    }
   } catch (error) {
-    renderFeatured(new Map());
-    repoStatus.textContent =
-      "No fue posible cargar automáticamente GitHub en este momento. Los proyectos destacados siguen visibles.";
+    /* El respaldo ya está pintado. */
   }
+}
+
+/* ── Marquee de tecnologías ─────────────────────────────────────── */
+function renderMarquee() {
+  const fill = (el, items) => {
+    if (!el) return;
+    const row = document.createElement("div");
+    row.className = "marquee-row";
+    [...items, ...items].forEach((label, i) => {
+      const chip = document.createElement("span");
+      chip.textContent = label;
+      if (i % 5 === 0) chip.className = "is-hot";
+      row.appendChild(chip);
+    });
+    el.appendChild(row);
+  };
+  const half = Math.ceil(marqueeItems.length / 2);
+  fill($("#marquee-a"), marqueeItems.slice(0, half));
+  fill($("#marquee-b"), marqueeItems.slice(half));
+}
+
+/* ── Revelado 3D al entrar y salir del viewport ─────────────────── */
+let revealObserver = null;
+
+function observeReveals() {
+  const elements = $$("[data-reveal]:not([data-reveal-bound])");
+  if (prefersReduced || !("IntersectionObserver" in window)) {
+    elements.forEach((el) => el.classList.add("is-visible"));
+    return;
+  }
+  if (!revealObserver) {
+    revealObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const el = entry.target;
+          if (entry.isIntersecting) {
+            el.classList.add("is-visible");
+            el.classList.remove("is-past");
+          } else if (el.dataset.reveal !== "soft") {
+            // Sale por arriba: se inclina hacia atrás; sale por abajo: vuelve al estado inicial.
+            const above = entry.boundingClientRect.top < 0;
+            el.classList.toggle("is-past", above);
+            el.classList.remove("is-visible");
+          }
+        }
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
+    );
+  }
+  elements.forEach((el) => {
+    el.dataset.revealBound = "";
+    revealObserver.observe(el);
+  });
+}
+
+/* ── Contadores ─────────────────────────────────────────────────── */
+function bindCounters() {
+  const counters = $$("[data-count]");
+  const run = (el) => {
+    const target = Number(el.dataset.count) || 0;
+    if (prefersReduced || target === 0) {
+      el.textContent = String(target);
+      return;
+    }
+    const start = performance.now();
+    const dur = 1600;
+    const step = (now) => {
+      const p = clamp((now - start) / dur, 0, 1);
+      const eased = 1 - Math.pow(1 - p, 4);
+      el.textContent = String(Math.round(target * eased));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  if (!("IntersectionObserver" in window)) {
+    counters.forEach(run);
+    return;
+  }
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          run(entry.target);
+          io.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.6 }
+  );
+  counters.forEach((el) => io.observe(el));
+}
+
+/* ── Inclinación 3D con el puntero ──────────────────────────────── */
+function bindTilt() {
+  if (!finePointer || prefersReduced) return;
+  $$(".tilt:not([data-tilt-bound])").forEach((card) => {
+    card.dataset.tiltBound = "";
+    card.addEventListener("pointermove", (event) => {
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width;
+      const y = (event.clientY - rect.top) / rect.height;
+      card.style.setProperty("--rx", `${(0.5 - y) * 9}deg`);
+      card.style.setProperty("--ry", `${(x - 0.5) * 11}deg`);
+      card.style.setProperty("--mx", `${x * 100}%`);
+      card.style.setProperty("--my", `${y * 100}%`);
+      card.classList.add("is-tilting");
+    });
+    card.addEventListener("pointerleave", () => {
+      card.style.setProperty("--rx", "0deg");
+      card.style.setProperty("--ry", "0deg");
+      card.classList.remove("is-tilting");
+    });
+  });
+}
+
+function bindMagnetic() {
+  if (!finePointer || prefersReduced) return;
+  $$(".magnetic").forEach((el) => {
+    el.addEventListener("pointermove", (event) => {
+      const rect = el.getBoundingClientRect();
+      const x = event.clientX - rect.left - rect.width / 2;
+      const y = event.clientY - rect.top - rect.height / 2;
+      el.style.transform = `translate3d(${x * 0.18}px, ${y * 0.28}px, 0)`;
+    });
+    el.addEventListener("pointerleave", () => {
+      el.style.transform = "";
+    });
+  });
+}
+
+/* ── Motor de scroll ────────────────────────────────────────────── */
+const motion = {
+  world: null,
+  sections: [],
+  gallery: null,
+  track: null,
+  cards: [],
+  galleryDistance: 0,
+  processItems: [],
+  timeline: null,
+  depthEls: [],
+  lastY: window.scrollY,
+  velocity: 0,
+  ticking: false,
+};
+
+function useGalleryPin() {
+  return !prefersReduced;
+}
+
+function measureGallery() {
+  const gallery = motion.gallery;
+  const track = motion.track;
+  if (!gallery || !track) return;
+  if (!useGalleryPin()) {
+    gallery.classList.add("is-static");
+    gallery.style.height = "";
+    return;
+  }
+  // Recorrido = distancia entre el centro de la primera y la última tarjeta
+  const cards = motion.cards;
+  const distance = cards.length > 1 ? Math.max(0, cards[cards.length - 1].offsetLeft - cards[0].offsetLeft) : 0;
+  motion.galleryDistance = distance;
+  // Altura = viewport + recorrido horizontal (1 px vertical ≈ 1 px horizontal)
+  gallery.style.height = `${window.innerHeight + distance}px`;
+}
+
+function updateGallery(vh) {
+  const gallery = motion.gallery;
+  if (!gallery || !useGalleryPin()) return null;
+  const rect = gallery.getBoundingClientRect();
+  const total = rect.height - vh;
+  const p = total > 0 ? clamp(-rect.top / total, 0, 1) : 0;
+  motion.track.style.transform = `translate3d(${-p * motion.galleryDistance}px, 0, 0)`;
+
+  const vr = motion.gallery.getBoundingClientRect();
+  const center = vr.left + vr.width / 2;
+  let active = 0;
+  let best = Infinity;
+  motion.cards.forEach((card, i) => {
+    const r = card.getBoundingClientRect();
+    const d = (r.left + r.width / 2 - center) / window.innerWidth;
+    const ad = Math.abs(d);
+    card.style.setProperty("--d", d.toFixed(3));
+    card.style.setProperty("--ad", Math.min(ad, 1.2).toFixed(3));
+    card.classList.toggle("is-center", ad < 0.22);
+    if (ad < best) {
+      best = ad;
+      active = i;
+    }
+  });
+  const bar = $("#gallery-progress");
+  if (bar) bar.style.transform = `scaleX(${p})`;
+  const count = $("#gallery-count");
+  if (count) count.textContent = `${String(active + 1).padStart(2, "0")} / ${String(motion.cards.length).padStart(2, "0")}`;
+  return p;
+}
+
+function updateProcess() {
+  const items = motion.processItems;
+  for (let i = 0; i < items.length; i++) {
+    const card = items[i].firstElementChild;
+    const next = items[i + 1];
+    let q = 0;
+    if (next) {
+      const a = items[i].getBoundingClientRect();
+      const b = next.getBoundingClientRect();
+      q = clamp(1 - (b.top - a.top) / Math.max(1, a.height), 0, 1);
+    }
+    card.style.setProperty("--q", q.toFixed(3));
+  }
+}
+
+function updateTimeline(vh) {
+  const tl = motion.timeline;
+  if (!tl) return;
+  const r = tl.getBoundingClientRect();
+  const p = clamp((vh * 0.6 - r.top) / r.height, 0, 1);
+  const fill = $("#timeline-fill");
+  if (fill) fill.style.transform = `scaleY(${p})`;
+}
+
+function updateDepth(vh) {
+  motion.depthEls.forEach((el) => {
+    const r = el.getBoundingClientRect();
+    if (r.bottom < -200 || r.top > vh + 200) return;
+    const p = clamp((r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2), -1, 1);
+    el.style.setProperty("--p", p.toFixed(3));
+    el.style.setProperty("--ap", Math.abs(p).toFixed(3));
+  });
+}
+
+/* Posición continua en el mundo 3D: índice de isla + transición al final de cada bloque. */
+function sceneProgress(vh) {
+  const secs = motion.sections;
+  if (!secs.length) return 0;
+  const mid = window.scrollY + vh * 0.5;
+  for (let i = 0; i < secs.length; i++) {
+    const s = secs[i];
+    const rect = s.el.getBoundingClientRect();
+    const top = rect.top + window.scrollY;
+    const bottom = top + rect.height;
+    if (mid < bottom || i === secs.length - 1) {
+      const t = clamp((mid - top) / Math.max(1, bottom - top), 0, 1);
+      const next = secs[i + 1];
+      if (!next || next.scene === s.scene) return s.scene;
+      const blend = clamp((t - 0.72) / 0.28, 0, 1);
+      return s.scene + (next.scene - s.scene) * blend;
+    }
+  }
+  return 0;
+}
+
+let currentSectionTitle = "";
+
+function updateNav(vh) {
+  const links = $$(".rail-nav a");
+  const mid = window.scrollY + vh * 0.4;
+  let activeId = "top";
+  let activeTitle = "Inicio";
+  motion.sections.forEach((s) => {
+    if (s.el.getBoundingClientRect().top + window.scrollY <= mid) {
+      activeId = s.navId;
+      activeTitle = s.el.dataset.title || activeTitle;
+    }
+  });
+  links.forEach((link) => link.classList.toggle("is-active", link.getAttribute("href") === `#${activeId}`));
+  if (activeTitle !== currentSectionTitle) {
+    currentSectionTitle = activeTitle;
+    const idx = links.findIndex((l) => l.getAttribute("href") === `#${activeId}`);
+    const label = $("#mobile-section");
+    if (label) label.textContent = `${String(Math.max(0, idx) + 1).padStart(2, "0")} · ${activeTitle}`;
+  }
+}
+
+function onFrame() {
+  motion.ticking = false;
+  const vh = window.innerHeight;
+  const y = window.scrollY;
+  const max = document.documentElement.scrollHeight - vh;
+  const progress = max > 0 ? y / max : 0;
+
+  motion.velocity = clamp(y - motion.lastY, -80, 80);
+  motion.lastY = y;
+  document.documentElement.style.setProperty("--velocity", motion.velocity.toFixed(1));
+
+  const bar = $("#scroll-progress");
+  if (bar) bar.style.transform = `scaleX(${progress})`;
+  const meter = $("#rail-meter");
+  if (meter) meter.style.transform = `scaleY(${progress})`;
+
+  // Héroe: la cámara "se aleja" del contenido inicial
+  const hero = clamp(y / (vh * 0.9), 0, 1);
+  document.documentElement.style.setProperty("--hero", hero.toFixed(3));
+
+  const galleryP = updateGallery(vh);
+  updateProcess();
+  updateTimeline(vh);
+  updateDepth(vh);
+  updateNav(vh);
+
+  if (motion.world) {
+    motion.world.setProgress(sceneProgress(vh));
+    if (galleryP !== null) motion.world.setGallery(galleryP);
+  }
+}
+
+function requestFrame() {
+  if (!motion.ticking) {
+    motion.ticking = true;
+    requestAnimationFrame(onFrame);
+  }
+}
+
+function initMotion() {
+  motion.gallery = $("#featured");
+  motion.track = $("#featured-grid");
+  motion.cards = $$(".project-card", motion.track);
+  motion.processItems = $$(".process-step");
+  motion.timeline = $("#timeline");
+  motion.depthEls = $$("[data-depth]");
+
+  const navTargets = new Set($$(".rail-nav a").map((a) => a.getAttribute("href").slice(1)));
+  let lastNav = "top";
+  motion.sections = $$("[data-scene]").map((el) => {
+    const id = el.id || "top";
+    if (navTargets.has(id) || el.classList.contains("command-hero")) lastNav = el.classList.contains("command-hero") ? "top" : id;
+    return { el, scene: Number(el.dataset.scene) || 0, navId: lastNav };
+  });
+
+  measureGallery();
+  window.addEventListener("scroll", requestFrame, { passive: true });
+  window.addEventListener(
+    "resize",
+    () => {
+      measureGallery();
+      requestFrame();
+    },
+    { passive: true }
+  );
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      measureGallery();
+      requestFrame();
+    });
+  }
+  onFrame();
+}
+
+function initWorld() {
+  const canvas = $("#world");
+  if (!canvas || typeof window.PortfolioScene !== "function") {
+    document.documentElement.classList.add("no-webgl");
+    return;
+  }
+  const world = window.PortfolioScene(canvas, { labels: featuredProjects.map((p) => p.name) });
+  if (!world.ok) {
+    document.documentElement.classList.add("no-webgl");
+    return;
+  }
+  motion.world = world;
+  document.documentElement.classList.add("has-webgl");
+
+  if (finePointer) {
+    window.addEventListener(
+      "pointermove",
+      (event) => {
+        world.setPointer((event.clientX / window.innerWidth) * 2 - 1, -((event.clientY / window.innerHeight) * 2 - 1));
+      },
+      { passive: true }
+    );
+  }
+}
+
+/* ── Navegación móvil ───────────────────────────────────────────── */
+function bindMobileNav() {
+  const toggle = $(".menu-toggle");
+  const nav = $("#site-nav");
+  if (!toggle || !nav) return;
+  const set = (open) => {
+    document.body.classList.toggle("nav-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    $(".sr-only", toggle).textContent = open ? "Cerrar menú" : "Abrir menú";
+  };
+  toggle.addEventListener("click", () => set(!document.body.classList.contains("nav-open")));
+  $$("a", nav).forEach((a) => a.addEventListener("click", () => set(false)));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") set(false);
+  });
+}
+
+function finishIntro() {
+  const done = () => document.documentElement.classList.add("is-loaded");
+  if (prefersReduced) {
+    done();
+    return;
+  }
+  setTimeout(done, 650);
 }
 
 /* ── Calculadora: independiente vs. empleado directo ──────────
@@ -830,12 +1158,32 @@ function bindRoiCalculator() {
   update();
 }
 
-bindFilters();
-bindRoiCalculator();
-bindScrollEffects();
-bindNavSpy();
-bindHeroLayoutMode();
-bindInteractiveCards();
-observeReveals();
-hydrateStackBadges();
-loadPortfolio();
+
+/* ── Arranque ───────────────────────────────────────────────────── */
+function init() {
+  const year = $("#year");
+  if (year) year.textContent = String(new Date().getFullYear());
+
+  renderFeatured();
+  renderMarquee();
+  bindFilters();
+  bindRoiCalculator();
+  bindMobileNav();
+  bindCounters();
+  bindTilt();
+  bindMagnetic();
+  observeReveals();
+  initWorld();
+  initMotion();
+  finishIntro();
+  loadGitHub().then(() => {
+    measureGallery();
+    requestFrame();
+  });
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", init);
+} else {
+  init();
+}

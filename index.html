@@ -1,36 +1,59 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="no-js">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Camilo Ortegon | Automatización Industrial</title>
     <meta
       name="description"
-      content="Portafolio de Camilo Andres Ortegon Cuevas, automatizador enfocado en transformación digital industrial, analítica de datos, Power Platform, SAP y sistemas para operación energética."
+      content="Portafolio de Camilo Andres Ortegon Cuevas: automatización industrial, analítica predictiva, IA aplicada, Power Platform, SAP y software a la medida para operación energética."
     />
     <meta property="og:title" content="Camilo Ortegon | Automatización Industrial" />
     <meta
       property="og:description"
-      content="Transformación digital industrial, automatización de procesos y proyectos con impacto económico operativo."
+      content="Transformación digital industrial, automatización de procesos e IA aplicada con impacto económico medible."
     />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://avatars.githubusercontent.com/u/231487489?v=4" />
-    <meta name="theme-color" content="#071012" />
+    <meta name="theme-color" content="#060d0f" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
+    <script>
+      document.documentElement.classList.replace("no-js", "js");
+    </script>
   </head>
   <body>
-    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <div class="intro-curtain" aria-hidden="true">
+      <div class="intro-core">
+        <span>CO</span>
+        <i></i>
+      </div>
+      <p>Inicializando sistemas</p>
+    </div>
 
-    <aside class="side-rail" aria-label="Navegación principal">
+    <canvas id="world" class="world-canvas" aria-hidden="true"></canvas>
+    <div class="world-vignette" aria-hidden="true"></div>
+
+    <div class="scroll-progress" aria-hidden="true"><b id="scroll-progress"></b></div>
+
+    <header class="mobile-bar">
+      <a class="brand brand--small" href="#top" aria-label="Ir al inicio"><span>CO</span><i aria-hidden="true"></i></a>
+      <p class="mobile-section" id="mobile-section">01 · Inicio</p>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Abrir menú</span>
+        <i></i><i></i>
+      </button>
+    </header>
+
+    <aside class="side-rail" id="site-nav" aria-label="Navegación principal">
       <a class="brand" href="#top" aria-label="Ir al inicio">
-        <span>CA</span>
+        <span>CO</span>
         <i aria-hidden="true"></i>
       </a>
 
@@ -39,485 +62,380 @@
         <a href="#value"><span>02</span>Valor</a>
         <a href="#automation"><span>03</span>Servicios</a>
         <a href="#featured"><span>04</span>Proyectos</a>
-        <a href="#roi"><span>05</span>Costos</a>
-        <a href="#process"><span>06</span>Proceso</a>
-        <a href="#contact"><span>07</span>Contacto</a>
+        <a href="#experience"><span>05</span>Trayectoria</a>
+        <a href="#roi"><span>06</span>Costos</a>
+        <a href="#process"><span>07</span>Proceso</a>
+        <a href="#contact"><span>08</span>Contacto</a>
       </nav>
 
+      <div class="rail-meter" aria-hidden="true"><b id="rail-meter"></b></div>
       <p class="system-status"><span></span>Sistemas<br />en línea</p>
     </aside>
 
     <main class="main-stage" id="top">
-      <section class="command-hero">
-        <nav class="top-line" aria-label="Áreas de especialidad">
-          <span></span>
-          <a href="#featured">Automatización</a>
-          <i aria-hidden="true">·</i>
-          <a href="#stack">Datos</a>
-          <i aria-hidden="true">·</i>
-          <a href="#profile">Operaciones</a>
-        </nav>
-
-        <div class="hero-layout">
-          <section class="hero-copy" data-reveal>
-            <h1>
-              <span>Transformo procesos</span>
-              <span>industriales en sistemas</span>
-              <span>digitales que generan</span>
-              <em>valor real.</em>
+      <!-- 01 · HERO -->
+      <section class="command-hero" data-scene="0" data-title="Inicio">
+        <div class="hero-grid">
+          <div class="hero-copy" id="hero-copy">
+            <p class="eyebrow hero-eyebrow">Automatización · Datos · IA industrial</p>
+            <h1 class="hero-title" aria-label="Transformo procesos industriales en sistemas digitales que generan valor real.">
+              <span class="line"><span>Transformo procesos</span></span>
+              <span class="line"><span>industriales en sistemas</span></span>
+              <span class="line"><span>digitales que generan</span></span>
+              <span class="line"><em>valor real.</em></span>
             </h1>
-            <p>
-              Especialista en automatización y transformación digital industrial. Conecto operaciones, datos y tecnología para resultados medibles.
+            <p class="hero-lead">
+              Especialista en automatización y transformación digital industrial. Conecto operación, datos e inteligencia
+              artificial para entregar sistemas que la gente usa y resultados que se miden.
             </p>
             <div class="hero-actions">
-              <a class="primary-action" href="#featured">
-                <span aria-hidden="true">◴</span>
+              <a class="primary-action magnetic" href="#featured">
                 Ver proyectos
                 <b aria-hidden="true">→</b>
               </a>
-              <a class="line-action" href="https://www.linkedin.com/in/camiloandresortegon" target="_blank" rel="noreferrer">
+              <a class="line-action magnetic" href="https://www.linkedin.com/in/camiloandresortegon" target="_blank" rel="noreferrer">
                 Contacto directo
-                <b aria-hidden="true">→</b>
-              </a>
-            </div>
-          </section>
-
-          <section class="hero-person" aria-label="Perfil de Camilo" data-reveal>
-            <div class="portrait-scene">
-              <img
-                id="profile-avatar"
-                src="https://avatars.githubusercontent.com/u/231487489?v=4"
-                alt="Foto de perfil de Camilo Ortegon"
-              />
-            </div>
-            <div class="person-caption">
-              <span></span>
-              <div>
-                <h2>Camilo Andres<br />Ortegon Cuevas</h2>
-                <p>Automation Specialist<br />Industrial Digital Transformation</p>
-                <dl>
-                  <div>
-                    <dt>Ubicación</dt>
-                    <dd id="profile-location">Colombia</dd>
-                  </div>
-                  <div>
-                    <dt>Experiencia</dt>
-                    <dd>5 años</dd>
-                  </div>
-                </dl>
-              </div>
-            </div>
-          </section>
-
-          <aside class="impact-column" aria-label="Indicadores de impacto" data-reveal>
-            <section class="impact-panel">
-              <div class="panel-title">
-                <p>Impacto empresarial</p>
-                <span>Estimado</span>
-              </div>
-              <div class="impact-grid">
-                <article>
-                  <strong>360+</strong>
-                  <span>MCOP/año potencial</span>
-                </article>
-                <article>
-                  <strong>30%</strong>
-                  <span>Ahorro operativo</span>
-                </article>
-                <article>
-                  <strong>25%</strong>
-                  <span>Optimización presupuestal</span>
-                </article>
-                <article>
-                  <strong>8</strong>
-                  <span>Líneas de desarrollo</span>
-                </article>
-              </div>
-            </section>
-
-            <section class="impact-panel capability-panel">
-              <div class="panel-title">
-                <p>Capacidades principales</p>
-              </div>
-              <div class="capability-bars">
-                <div><span>Power Platform</span><b style="--value: 92%"></b><em>Avanzado</em></div>
-                <div><span>SQL / ETL</span><b style="--value: 88%"></b><em>Avanzado</em></div>
-                <div><span>Python / IA</span><b style="--value: 84%"></b><em>Avanzado</em></div>
-                <div><span>SAP PM/MM</span><b style="--value: 68%"></b><em>Intermedio</em></div>
-              </div>
-            </section>
-
-            <div class="quick-links">
-              <a href="https://www.linkedin.com/in/camiloandresortegon" target="_blank" rel="noreferrer">
-                <strong>LinkedIn</strong>
-                <span>Conectar</span>
                 <b aria-hidden="true">↗</b>
               </a>
             </div>
+
+            <dl class="hero-kpis">
+              <div>
+                <dt><span data-count="360">0</span>+</dt>
+                <dd>MCOP/año en ahorro estimado</dd>
+              </div>
+              <div>
+                <dt><span data-count="30">0</span>%</dt>
+                <dd>Ahorro operativo generado</dd>
+              </div>
+              <div>
+                <dt><span data-count="8">0</span></dt>
+                <dd>Líneas de desarrollo como PO</dd>
+              </div>
+              <div>
+                <dt><span data-count="20">0</span>+</dt>
+                <dd>Sistemas y repositorios</dd>
+              </div>
+            </dl>
+          </div>
+
+          <aside class="hero-hud" aria-label="Perfil de Camilo">
+            <article class="hud-card tilt">
+              <div class="hud-head">
+                <img
+                  id="profile-avatar"
+                  src="https://avatars.githubusercontent.com/u/231487489?v=4"
+                  alt="Foto de perfil de Camilo Ortegon"
+                  width="64"
+                  height="64"
+                />
+                <div>
+                  <h2>Camilo Andres Ortegon Cuevas</h2>
+                  <p>Ingeniero de Petróleos · Analítica Predictiva</p>
+                </div>
+              </div>
+              <ul class="hud-meta">
+                <li><span>Ubicación</span><b id="profile-location">Bogotá, Colombia</b></li>
+                <li><span>Experiencia</span><b>5 años</b></li>
+                <li><span>Estado</span><b class="hud-live">Disponible</b></li>
+              </ul>
+              <div class="capability-bars">
+                <div><span>Power Platform</span><b style="--value: 92%"></b><em>92</em></div>
+                <div><span>SQL / ETL</span><b style="--value: 88%"></b><em>88</em></div>
+                <div><span>Python / IA</span><b style="--value: 86%"></b><em>86</em></div>
+                <div><span>Web / Apps</span><b style="--value: 80%"></b><em>80</em></div>
+                <div><span>SAP PM / MM</span><b style="--value: 68%"></b><em>68</em></div>
+              </div>
+            </article>
           </aside>
         </div>
+
+        <a class="scroll-cue" href="#value" aria-label="Bajar a la siguiente sección">
+          <span>Scroll</span>
+          <i aria-hidden="true"></i>
+        </a>
       </section>
 
-      <section class="value-section" id="value">
-        <div class="section-heading" data-reveal>
-          <p class="eyebrow">Valor</p>
-          <div>
-            <h2>No entrego proyectos. Entrego resultados que se leen en el P&amp;L.</h2>
-            <p>
-              Un repositorio no le sirve a nadie por sí solo. Lo que cambia una operación es que el trabajo manual desaparezca,
-              que el dato llegue a tiempo y que la decisión deje de depender de un archivo en el correo de alguien. Esto es lo
-              que recibe la empresa que me contrata.
-            </p>
-          </div>
+      <!-- 02 · VALOR -->
+      <section class="value-section band" id="value" data-scene="1" data-title="Valor">
+        <div class="section-heading" data-depth>
+          <p class="eyebrow" data-reveal>02 · Valor</p>
+          <h2 data-reveal style="--i: 1">No entrego proyectos. Entrego resultados que se leen en el <b>P&amp;L.</b></h2>
+          <p data-reveal style="--i: 2">
+            Un repositorio no le sirve a nadie por sí solo. Lo que cambia una operación es que el trabajo manual desaparezca,
+            que el dato llegue a tiempo y que la decisión deje de depender de un archivo en el correo de alguien.
+          </p>
         </div>
 
         <div class="value-grid">
-          <article class="value-card interactive-card" data-reveal>
-            <p class="value-metric">−70%</p>
+          <article class="value-card tilt" data-reveal="card" style="--i: 0">
+            <p class="value-metric">−<span data-count="70">0</span>%</p>
             <h3>Tiempo operativo recuperado</h3>
-            <p>
-              Los reportes, consolidaciones y aprobaciones que hoy consumen días de un equipo pasan a ejecutarse solos.
-              Ese tiempo no se elimina: se devuelve a análisis, campo y decisiones.
-            </p>
+            <p>Reportes, consolidaciones y aprobaciones que consumen días pasan a ejecutarse solos. Ese tiempo vuelve a análisis, campo y decisiones.</p>
             <span class="value-tag">Automatización de procesos</span>
           </article>
-
-          <article class="value-card interactive-card" data-reveal>
-            <p class="value-metric">0</p>
+          <article class="value-card tilt" data-reveal="card" style="--i: 1">
+            <p class="value-metric"><span data-count="0">0</span></p>
             <h3>Errores de transcripción manual</h3>
-            <p>
-              Cuando el dato viaja por integración y no por copiar-pegar, desaparecen los reprocesos, los inventarios
-              descuadrados y las correcciones de última hora antes del comité.
-            </p>
+            <p>Cuando el dato viaja por integración y no por copiar-pegar, desaparecen reprocesos, inventarios descuadrados y correcciones de última hora.</p>
             <span class="value-tag">Integridad de datos</span>
           </article>
-
-          <article class="value-card interactive-card" data-reveal>
+          <article class="value-card tilt" data-reveal="card" style="--i: 2">
             <p class="value-metric">24/7</p>
             <h3>Visibilidad sin pedirla</h3>
-            <p>
-              Paneles y alertas que muestran el estado real de la operación en el momento en que ocurre, no cuando alguien
-              termine de armar el consolidado del mes.
-            </p>
+            <p>Paneles y alertas con el estado real de la operación en el momento en que ocurre, no cuando alguien arme el consolidado del mes.</p>
             <span class="value-tag">Analítica y BI</span>
           </article>
-
-          <article class="value-card interactive-card" data-reveal>
+          <article class="value-card tilt" data-reveal="card" style="--i: 3">
             <p class="value-metric">1×</p>
             <h3>Un solo interlocutor técnico</h3>
-            <p>
-              Levanto el requerimiento con la operación, lo diseño, lo construyo y lo dejo funcionando. Sin cadena de
-              proveedores, sin traducción intermedia, sin costos de coordinación.
-            </p>
+            <p>Levanto el requerimiento con la operación, lo diseño, lo construyo y lo dejo funcionando. Sin cadena de proveedores ni traducción intermedia.</p>
             <span class="value-tag">Ingeniería + software</span>
           </article>
-
-          <article class="value-card interactive-card" data-reveal>
-            <p class="value-metric">100%</p>
+          <article class="value-card tilt" data-reveal="card" style="--i: 4">
+            <p class="value-metric"><span data-count="100">0</span>%</p>
             <h3>Trazabilidad para auditoría</h3>
-            <p>
-              Cada aprobación, movimiento y cambio queda registrado. Lo que antes se defendía con memoria y correos ahora
-              se sustenta con histórico consultable.
-            </p>
+            <p>Cada aprobación, movimiento y cambio queda registrado. Lo que antes se defendía con memoria y correos ahora se sustenta con histórico.</p>
             <span class="value-tag">Gobierno de datos</span>
           </article>
-
-          <article class="value-card interactive-card" data-reveal>
-            <p class="value-metric">Sin lock-in</p>
+          <article class="value-card tilt" data-reveal="card" style="--i: 5">
+            <p class="value-metric">0 lock-in</p>
             <h3>La solución queda en su casa</h3>
-            <p>
-              Construyo sobre la licencia que la empresa ya paga (Microsoft 365, Power Platform, SAP) y entrego código,
-              documentación y capacitación. Si mañana no estoy, el sistema sigue.
-            </p>
+            <p>Construyo sobre la licencia que la empresa ya paga (Microsoft 365, Power Platform, SAP) y entrego código, documentación y capacitación.</p>
             <span class="value-tag">Transferencia de conocimiento</span>
           </article>
         </div>
       </section>
 
-      <section class="automation-section" id="automation">
-        <div class="section-heading" data-reveal>
-          <p class="eyebrow">Automatización</p>
-          <div>
-            <h2>Lo que puedo automatizar en su operación</h2>
-            <p>
-              Desarrollo es solo una parte. La mayor parte del valor está en quitar trabajo repetitivo de encima de la gente
-              que debería estar tomando decisiones.
-            </p>
-          </div>
+      <!-- 03 · SERVICIOS -->
+      <section class="automation-section band" id="automation" data-scene="2" data-title="Servicios">
+        <div class="section-heading" data-depth>
+          <p class="eyebrow" data-reveal>03 · Servicios</p>
+          <h2 data-reveal style="--i: 1">Lo que puedo <b>automatizar</b> en su operación</h2>
+          <p data-reveal style="--i: 2">
+            Desarrollo es solo una parte. La mayor parte del valor está en quitar trabajo repetitivo de encima de la gente
+            que debería estar tomando decisiones.
+          </p>
         </div>
 
         <div class="automation-grid">
-          <article class="automation-card" data-reveal>
-            <div class="automation-head">
-              <span class="automation-icon" aria-hidden="true">⟳</span>
-              <h3>Flujos y aprobaciones</h3>
-            </div>
-            <p>Solicitudes, permisos de trabajo, órdenes y autorizaciones que hoy viven en correo y Excel.</p>
+          <article class="automation-card tilt" data-reveal="flip" style="--i: 0">
+            <span class="automation-icon" aria-hidden="true">⟳</span>
+            <h3>Flujos y aprobaciones</h3>
+            <p>Solicitudes, permisos, órdenes y autorizaciones que hoy viven en correo y Excel.</p>
             <ul>
-              <li>Power Automate y flujos con Dataverse / SharePoint</li>
+              <li>Power Automate, Dataverse y SharePoint</li>
               <li>Formularios operativos en Power Apps</li>
-              <li>Notificaciones, escalamientos y SLA automáticos</li>
-              <li>Firmas y aprobaciones con trazabilidad</li>
+              <li>Escalamientos y SLA automáticos</li>
             </ul>
           </article>
-
-          <article class="automation-card" data-reveal>
-            <div class="automation-head">
-              <span class="automation-icon" aria-hidden="true">⇄</span>
-              <h3>Integración entre sistemas</h3>
-            </div>
+          <article class="automation-card tilt" data-reveal="flip" style="--i: 1">
+            <span class="automation-icon" aria-hidden="true">⇄</span>
+            <h3>Integración entre sistemas</h3>
             <p>Que SAP, el ERP, los archivos de campo y los tableros hablen sin intervención humana.</p>
             <ul>
-              <li>Conectores y API REST hacia sistemas corporativos</li>
-              <li>Extracción y sincronización desde SAP PM / MM</li>
+              <li>API REST, Microsoft Graph y conectores</li>
+              <li>Extracción desde SAP PM / MM</li>
               <li>Pipelines ETL programados y monitoreados</li>
-              <li>Consolidación de fuentes dispersas en un modelo único</li>
             </ul>
           </article>
-
-          <article class="automation-card" data-reveal>
-            <div class="automation-head">
-              <span class="automation-icon" aria-hidden="true">▤</span>
-              <h3>Reportería que se arma sola</h3>
-            </div>
+          <article class="automation-card tilt" data-reveal="flip" style="--i: 2">
+            <span class="automation-icon" aria-hidden="true">▤</span>
+            <h3>Reportería que se arma sola</h3>
             <p>El informe mensual deja de ser un proyecto y pasa a ser un enlace siempre actualizado.</p>
             <ul>
-              <li>Modelos y tableros en Power BI con DAX optimizado</li>
-              <li>Generación automática de Excel y PDF ejecutivos</li>
-              <li>Envío programado a los interesados correctos</li>
-              <li>Indicadores de operación, presupuesto y cumplimiento</li>
+              <li>Power BI con DAX optimizado</li>
+              <li>Excel y PDF ejecutivos automáticos</li>
+              <li>Envío programado a los interesados</li>
             </ul>
           </article>
-
-          <article class="automation-card" data-reveal>
-            <div class="automation-head">
-              <span class="automation-icon" aria-hidden="true">◈</span>
-              <h3>Inteligencia artificial aplicada</h3>
-            </div>
-            <p>Modelos con un objetivo operativo concreto, no demos.</p>
+          <article class="automation-card tilt" data-reveal="flip" style="--i: 3">
+            <span class="automation-icon" aria-hidden="true">◈</span>
+            <h3>IA aplicada y agentes</h3>
+            <p>Modelos y agentes con un objetivo operativo concreto, no demos.</p>
             <ul>
-              <li>Predicción de modos de falla y mantenimiento predictivo</li>
-              <li>Clasificación y lectura automática de documentos</li>
-              <li>Modelos de priorización y detección de anomalías</li>
-              <li>Asistentes internos sobre información propia de la empresa</li>
+              <li>Predicción de modos de falla (Aspen Mtell)</li>
+              <li>OCR con IA sobre documentos y fotos</li>
+              <li>Agentes n8n con Gemini y OpenAI</li>
             </ul>
           </article>
-
-          <article class="automation-card" data-reveal>
-            <div class="automation-head">
-              <span class="automation-icon" aria-hidden="true">▣</span>
-              <h3>Tareas de escritorio y archivos</h3>
-            </div>
+          <article class="automation-card tilt" data-reveal="flip" style="--i: 4">
+            <span class="automation-icon" aria-hidden="true">▣</span>
+            <h3>Software de escritorio y servidores</h3>
             <p>El trabajo invisible que nadie mide pero que consume horas todas las semanas.</p>
             <ul>
-              <li>Scripts en Python para procesamiento masivo</li>
-              <li>Aplicaciones de escritorio a la medida (C# / WPF)</li>
-              <li>Depuración, retención y auditoría de archivos</li>
-              <li>Cargas y validaciones automáticas contra el sistema fuente</li>
+              <li>Aplicaciones C# / .NET / WPF</li>
+              <li>Retención, depuración y auditoría de archivos</li>
+              <li>Scripts Python para procesamiento masivo</li>
             </ul>
           </article>
-
-          <article class="automation-card" data-reveal>
-            <div class="automation-head">
-              <span class="automation-icon" aria-hidden="true">◎</span>
-              <h3>Captura en campo</h3>
-            </div>
+          <article class="automation-card tilt" data-reveal="flip" style="--i: 5">
+            <span class="automation-icon" aria-hidden="true">◎</span>
+            <h3>Captura en campo</h3>
             <p>Que el dato nazca digital donde ocurre la operación, no tres días después.</p>
             <ul>
-              <li>Aplicaciones móviles y web para operación</li>
-              <li>Funcionamiento con conectividad intermitente</li>
-              <li>Evidencia fotográfica y geolocalización</li>
-              <li>Sincronización directa contra el sistema central</li>
+              <li>Apps móviles (Flutter, Expo) y PWA</li>
+              <li>Cámara, OCR y evidencia fotográfica</li>
+              <li>Sincronización con el sistema central</li>
             </ul>
           </article>
         </div>
       </section>
 
-      <section class="project-strip" id="featured">
-        <header class="strip-heading" data-reveal>
-          <div>
-            <span></span>
-            <p>04</p>
-            <h2>Proyectos destacados</h2>
+      <!-- 04 · PROYECTOS (galería horizontal 3D) -->
+      <section class="gallery" id="featured" data-scene="3" data-title="Proyectos">
+        <div class="gallery-pin">
+          <header class="gallery-head">
+            <div>
+              <p class="eyebrow">04 · Proyectos destacados</p>
+              <h2>Sistemas en <b>operación real</b></h2>
+            </div>
+            <p class="gallery-hint">
+              <span id="gallery-count">01 / 08</span>
+              <i aria-hidden="true"></i>
+              Desplázate para recorrer
+            </p>
+          </header>
+          <div class="gallery-viewport">
+            <div class="gallery-track" id="featured-grid" aria-live="polite"></div>
           </div>
-          <a href="#archive">Ver todos los proyectos <b aria-hidden="true">→</b></a>
-        </header>
-
-        <div class="featured-row" id="featured-grid" aria-live="polite"></div>
-
-        <div class="stage-progress" aria-hidden="true">
-          <span>Progreso</span>
-          <p>01</p>
-          <div><b></b></div>
-          <p>02</p>
-          <div></div>
-          <p>03</p>
-          <div></div>
-          <p>04</p>
-          <div></div>
-          <p>05</p>
+          <div class="gallery-progress" aria-hidden="true"><b id="gallery-progress"></b></div>
         </div>
       </section>
 
-      <section class="archive-section" id="archive">
-        <div class="section-heading" data-reveal>
-          <p class="eyebrow">Repositorio completo</p>
-          <div>
-            <h2>Otros sistemas, prototipos y entregables técnicos</h2>
-            <p>
-              Los repos restantes se cargan desde GitHub para que el portafolio se mantenga actualizado sin perder la selección principal.
-            </p>
-          </div>
+      <!-- ARCHIVO -->
+      <section class="archive-section band" id="archive" data-scene="3" data-title="Proyectos">
+        <div class="section-heading" data-depth>
+          <p class="eyebrow" data-reveal>Repositorio completo</p>
+          <h2 data-reveal style="--i: 1">Públicos y <b>privados</b>: todo lo que he construido</h2>
+          <p data-reveal style="--i: 2">
+            Los repositorios privados pertenecen a clientes o a operación interna: se describen sin exponer código ni datos.
+            Los públicos se sincronizan automáticamente desde GitHub.
+          </p>
         </div>
 
         <div class="archive-toolbar" data-reveal>
-          <p id="repo-status">Cargando repositorios desde GitHub...</p>
-          <div class="filter-group" aria-label="Filtrar repositorios">
+          <p id="repo-status">Cargando repositorios…</p>
+          <div class="filter-group" role="group" aria-label="Filtrar repositorios">
             <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">Todos</button>
             <button class="filter-button" type="button" data-filter="industrial" aria-pressed="false">Industrial</button>
+            <button class="filter-button" type="button" data-filter="ai" aria-pressed="false">IA</button>
             <button class="filter-button" type="button" data-filter="data" aria-pressed="false">Datos</button>
             <button class="filter-button" type="button" data-filter="web" aria-pressed="false">Web</button>
-            <button class="filter-button" type="button" data-filter="desktop" aria-pressed="false">Desktop</button>
+            <button class="filter-button" type="button" data-filter="private" aria-pressed="false">Privados</button>
           </div>
         </div>
 
         <div class="repo-grid" id="repo-grid" aria-live="polite"></div>
       </section>
 
-      <section class="profile-section" id="profile">
-        <div class="section-heading" data-reveal>
-          <p class="eyebrow">Sobre mí</p>
-          <div>
-            <h2>Ingeniería, operación y software en la misma conversación</h2>
-            <p>
-              Ingeniero de Petróleos enfocado en transformación digital industrial. He trabajado en entornos de operación energética,
-              confiabilidad, mantenimiento e inventarios, conectando equipos técnicos y de negocio para pasar de procesos manuales
-              a sistemas trazables. Mi enfoque combina analítica aplicada, automatización de procesos, desarrollo de soluciones
-              web/desktop y gobierno de datos para generar impacto operativo medible.
-            </p>
-          </div>
+      <!-- 05 · TRAYECTORIA -->
+      <section class="experience-section band" id="experience" data-scene="4" data-title="Trayectoria">
+        <div class="section-heading" data-depth>
+          <p class="eyebrow" data-reveal>05 · Trayectoria</p>
+          <h2 data-reveal style="--i: 1">Ingeniería, operación y software en la <b>misma conversación</b></h2>
+          <p data-reveal style="--i: 2">
+            Ingeniero de Petróleos con cinco años entre operación energética, confiabilidad, mantenimiento e inventarios.
+            Traduzco necesidades de campo en sistemas trazables y medibles.
+          </p>
         </div>
 
-        <div class="profile-grid">
-          <article data-reveal>
-            <span>IDC Confiabilidad</span>
-            <h3>Analítica predictiva</h3>
-            <p>Modelos de IA para identificación y predicción de modos de falla, mantenimiento predictivo y creación de productos industriales.</p>
-          </article>
-          <article data-reveal>
-            <span>CENIT / Strategy</span>
-            <h3>Transformación digital</h3>
-            <p>Software, dashboards y automatización con impacto en presupuesto, residuos, aguas, contingencias y procesos estratégicos.</p>
-          </article>
-          <article data-reveal>
-            <span>ODL / Operación</span>
-            <h3>SAP, inventarios y reportes</h3>
-            <p>Gestión SAP PM/MM, Power BI, Power Automate, trazabilidad de materiales, alertas y reducción de errores operativos.</p>
-          </article>
-          <article data-reveal>
-            <span>Implementación</span>
-            <h3>Productos digitales internos</h3>
-            <p>Diseño y construcción de aplicaciones para digitalizar flujos críticos: formularios operativos, paneles ejecutivos, repositorios técnicos y automatización de aprobaciones.</p>
-          </article>
-          <article data-reveal>
-            <span>Liderazgo técnico</span>
-            <h3>Puente entre campo y software</h3>
-            <p>Traduzco necesidades de operación en requerimientos técnicos claros, priorizando entregas iterativas, adopción por usuarios y resultados sostenibles en tiempo y costo.</p>
-          </article>
+        <ol class="timeline" id="timeline">
+          <li class="timeline-line" aria-hidden="true"><b id="timeline-fill"></b></li>
+          <li class="timeline-item" data-reveal="card">
+            <p class="timeline-date">Feb 2025 — Actual</p>
+            <h3>IDC Confiabilidad</h3>
+            <p class="timeline-role">Ingeniero de Analítica Predictiva · Product Owner</p>
+            <p>Modelos de IA para predicción de modos de falla en ODL, Product Owner de 8 líneas de desarrollo para la industria petrolera y azucarera, y nuevos productos para Ingeniería e Innovación.</p>
+          </li>
+          <li class="timeline-item" data-reveal="left">
+            <p class="timeline-date">Feb 2025 — Actual</p>
+            <h3>CENIT (Applus)</h3>
+            <p class="timeline-role">Desarrollador de Software · Independiente</p>
+            <p>Software para la jefatura ambiental: 25% de optimización en la planeación presupuestal y flujo digital de residuos, aguas y contingencias. Ahorro estimado de 120 MCOP al año.</p>
+          </li>
+          <li class="timeline-item" data-reveal="card">
+            <p class="timeline-date">Ene 2025 — Actual</p>
+            <h3>Strategy Colombia AM &amp; PSM</h3>
+            <p class="timeline-role">Ingeniero de Datos · Consultor</p>
+            <p>Responsable de la transformación digital: software con 30% de ahorro operativo (240 MCOP al año), tableros para OCENSA, ALPINA y GEOPARK, y modelos predictivos de falla.</p>
+          </li>
+          <li class="timeline-item" data-reveal="left">
+            <p class="timeline-date">Jul 2023 — Abr 2025</p>
+            <h3>ODL</h3>
+            <p class="timeline-role">Planeación y Programación · Materiales</p>
+            <p>Ciclo de trabajo en SAP PM con 95% de cumplimiento del plan, tableros Power BI, alertas con Power Automate (−30% en tiempo de reportes) y control automatizado de inventarios.</p>
+          </li>
+          <li class="timeline-item" data-reveal="card">
+            <p class="timeline-date">2022 — 2024</p>
+            <h3>Petroland · Publicitar · ODL/BIC</h3>
+            <p class="timeline-role">Operaciones, innovación y gestión de materiales</p>
+            <p>Automatización de reportes y controles operativos, captura digital en planta y trazabilidad de inventarios desde los primeros años de carrera.</p>
+          </li>
+        </ol>
+
+        <div class="cert-grid">
+          <p class="eyebrow" data-reveal>Certificaciones</p>
+          <ul>
+            <li data-reveal="flip" style="--i: 0"><b>Microsoft</b>Power Platform Developer Associate</li>
+            <li data-reveal="flip" style="--i: 1"><b>Microsoft</b>Data Analyst Associate</li>
+            <li data-reveal="flip" style="--i: 2"><b>AspenTech</b>Machine Learning Agents con Aspen Mtell</li>
+            <li data-reveal="flip" style="--i: 3"><b>IBM</b>AI Engineering · Advanced Deep Learning</li>
+            <li data-reveal="flip" style="--i: 4"><b>Huawei</b>HCIA AI 3.5 Associate</li>
+            <li data-reveal="flip" style="--i: 5"><b>Lean · Scrum</b>Six Sigma Green Belt · PSM I</li>
+          </ul>
+          <a class="line-action magnetic" href="CV%20Camilo%20Ortegon%20Actualizado%20Mayo%202026.pdf" target="_blank" rel="noreferrer" data-reveal>
+            Descargar hoja de vida <b aria-hidden="true">↓</b>
+          </a>
         </div>
       </section>
 
-      <section class="stack-section" id="stack">
-        <div class="section-heading" data-reveal>
-          <p class="eyebrow">Stack</p>
-          <div>
-            <h2>Herramientas para convertir operación en sistemas</h2>
-          </div>
+      <!-- STACK -->
+      <section class="stack-section" id="stack" data-scene="4" data-title="Trayectoria">
+        <div class="section-heading section-heading--center" data-depth>
+          <p class="eyebrow" data-reveal>Stack</p>
+          <h2 data-reveal style="--i: 1">Herramientas para convertir operación en <b>sistemas</b></h2>
         </div>
 
-        <div class="stack-grid" data-reveal>
-          <div class="stack-category">
-            <p class="stack-cat-label">Datos &amp; BI</p>
-            <div class="stack-items">
-              <div class="stack-item"><i class="stack-ico" aria-hidden="true"></i><span>Power BI</span></div>
-              <div class="stack-item"><i class="stack-ico" aria-hidden="true"></i><span>Python</span></div>
-              <div class="stack-item"><i class="stack-ico" aria-hidden="true"></i><span>Pandas</span></div>
-              <div class="stack-item"><i class="stack-ico" aria-hidden="true"></i><span>Scikit-learn</span></div>
-              <div class="stack-item"><i class="stack-ico" aria-hidden="true"></i><span>Jupyter</span></div>
-              <div class="stack-item"><i class="stack-ico" aria-hidden="true"></i><span>SQL Server</span></div>
-              <div class="stack-item"><span class="stack-sym">∑</span><span>DAX</span></div>
-              <div class="stack-item"><span class="stack-sym">⇄</span><span>Power Query</span></div>
-              <div class="stack-item"><span class="stack-sym">⇄</span><span>ETL Pipelines</span></div>
-              <div class="stack-item"><span class="stack-sym">⚡</span><span>Machine Learning</span></div>
-            </div>
-          </div>
+        <div class="marquee-stage" aria-label="Tecnologías que uso">
+          <div class="marquee" id="marquee-a"></div>
+          <div class="marquee marquee--reverse" id="marquee-b"></div>
+        </div>
 
-          <div class="stack-category">
-            <p class="stack-cat-label">Integración</p>
-            <div class="stack-items">
-              <div class="stack-item"><span class="stack-sym">◎</span><span>API REST</span></div>
-            </div>
+        <div class="stack-grid">
+          <div class="stack-category tilt" data-reveal="card" style="--i: 0">
+            <p class="stack-cat-label">Datos &amp; IA</p>
+            <p>Python · Pandas · Scikit-learn · Power BI · DAX · SQL Server · ETL · Aspen Mtell · Gemini · OpenAI · Whisper</p>
           </div>
-
-          <div class="stack-category">
-            <p class="stack-cat-label">Microsoft Platform</p>
-            <div class="stack-items">
-              <div class="stack-item"><i class="stack-ico" aria-hidden="true"></i><span>Power Apps</span></div>
-              <div class="stack-item"><i class="stack-ico" aria-hidden="true"></i><span>Power Automate</span></div>
-              <div class="stack-item"><i class="stack-ico" aria-hidden="true"></i><span>Azure</span></div>
-              <div class="stack-item"><i class="stack-ico" aria-hidden="true"></i><span>SharePoint</span></div>
-              <div class="stack-item"><i class="stack-ico" aria-hidden="true"></i><span>Excel / 365</span></div>
-              <div class="stack-item"><i class="stack-ico" aria-hidden="true"></i><span>SAP PM / MM</span></div>
-              <div class="stack-item"><span class="stack-sym">◎</span><span>Dataverse</span></div>
-              <div class="stack-item"><span class="stack-sym">↗</span><span>Azure DevOps</span></div>
-            </div>
+          <div class="stack-category tilt" data-reveal="card" style="--i: 1">
+            <p class="stack-cat-label">Microsoft &amp; SAP</p>
+            <p>Power Apps · Power Automate · Dataverse · SharePoint · Microsoft Graph · Entra ID · Azure · SAP PM / MM</p>
           </div>
-
-          <div class="stack-category">
+          <div class="stack-category tilt" data-reveal="card" style="--i: 2">
             <p class="stack-cat-label">Desarrollo</p>
-            <div class="stack-items">
-              <div class="stack-item"><i class="stack-ico" aria-hidden="true"></i><span>JavaScript</span></div>
-              <div class="stack-item"><i class="stack-ico" aria-hidden="true"></i><span>TypeScript</span></div>
-              <div class="stack-item"><i class="stack-ico" aria-hidden="true"></i><span>React</span></div>
-              <div class="stack-item"><i class="stack-ico" aria-hidden="true"></i><span>Next.js</span></div>
-              <div class="stack-item"><i class="stack-ico" aria-hidden="true"></i><span>C# / WPF</span></div>
-              <div class="stack-item"><i class="stack-ico" aria-hidden="true"></i><span>.NET</span></div>
-              <div class="stack-item"><i class="stack-ico" aria-hidden="true"></i><span>Flutter</span></div>
-              <div class="stack-item"><i class="stack-ico" aria-hidden="true"></i><span>Supabase</span></div>
-              <div class="stack-item"><i class="stack-ico" aria-hidden="true"></i><span>HTML / CSS</span></div>
-              <div class="stack-item"><i class="stack-ico" aria-hidden="true"></i><span>SQLite</span></div>
-              <div class="stack-item"><span class="stack-sym">🐳</span><span>Docker</span></div>
-              <div class="stack-item"><span class="stack-sym">⟐</span><span>Node.js</span></div>
-            </div>
+            <p>TypeScript · React · Next.js · Vite · Node.js · C# / .NET / WPF · Flutter · Expo · Supabase · Three.js</p>
           </div>
-
-          <div class="stack-category">
-            <p class="stack-cat-label">Metodologías</p>
-            <div class="stack-items">
-              <div class="stack-item"><i class="stack-ico" aria-hidden="true"></i><span>GitHub</span></div>
-              <div class="stack-item"><i class="stack-ico" aria-hidden="true"></i><span>Git</span></div>
-              <div class="stack-item"><span class="stack-sym">σ</span><span>Lean Six Sigma</span></div>
-              <div class="stack-item"><span class="stack-sym">◈</span><span>Scrum / Agile</span></div>
-            </div>
+          <div class="stack-category tilt" data-reveal="card" style="--i: 3">
+            <p class="stack-cat-label">Operación &amp; método</p>
+            <p>n8n · Docker · GitHub Actions · VPS / Nginx · Lean Six Sigma · Scrum · Documentación PMI · ADRs</p>
           </div>
         </div>
       </section>
 
-      <section class="roi-section" id="roi">
-        <div class="section-heading" data-reveal>
-          <p class="eyebrow">Calculadora</p>
-          <div>
-            <h2>El mismo perfil, menos costo para la empresa</h2>
-            <p>
-              Un salario nunca es lo que cuesta un empleado. Sobre él van prestaciones sociales, seguridad social del
-              empleador, parafiscales y provisiones: entre 38% y 52% adicional. Como contratista independiente esa carga
-              desaparece del costo de la empresa, porque mi seguridad social la asumo yo. Ingrese el salario del cargo que
-              tenía en mente y vea cuánto se ahorra por el mismo trabajo.
-            </p>
-          </div>
+      <!-- 06 · COSTOS -->
+      <section class="roi-section band" id="roi" data-scene="5" data-title="Costos">
+        <div class="section-heading" data-depth>
+          <p class="eyebrow" data-reveal>06 · Calculadora</p>
+          <h2 data-reveal style="--i: 1">El mismo perfil, <b>menos costo</b> para la empresa</h2>
+          <p data-reveal style="--i: 2">
+            Un salario nunca es lo que cuesta un empleado. Sobre él van prestaciones sociales, seguridad social del
+            empleador, parafiscales y provisiones: entre 38% y 52% adicional. Como contratista independiente esa carga
+            desaparece del costo de la empresa, porque mi seguridad social la asumo yo. Ingrese el salario del cargo que
+            tenía en mente y vea cuánto se ahorra por el mismo trabajo.
+          </p>
         </div>
 
-        <div class="roi-shell" data-reveal>
+        <div class="roi-shell" data-reveal="soft">
           <form class="roi-inputs" id="roi-form" novalidate>
             <div class="roi-field roi-field--main">
               <label for="roi-salary">Salario mensual del cargo <b>(COP)</b></label>
@@ -667,89 +585,78 @@
         </div>
       </section>
 
-      <section class="process-section" id="process">
-        <div class="section-heading" data-reveal>
-          <p class="eyebrow">Proceso</p>
-          <div>
-            <h2>Cómo trabajo, para que nadie compre a ciegas</h2>
-            <p>
-              Ninguna empresa quiere firmar un contrato largo por algo que todavía no ha visto funcionar. Por eso el riesgo
-              se reduce por etapas: primero se demuestra, después se escala.
-            </p>
-          </div>
+      <!-- 07 · PROCESO -->
+      <section class="process-section band" id="process" data-scene="6" data-title="Proceso">
+        <div class="section-heading" data-depth>
+          <p class="eyebrow" data-reveal>07 · Proceso</p>
+          <h2 data-reveal style="--i: 1">Cómo trabajo, para que nadie <b>compre a ciegas</b></h2>
+          <p data-reveal style="--i: 2">
+            Ninguna empresa quiere firmar un contrato largo por algo que todavía no ha visto funcionar. Por eso el riesgo
+            se reduce por etapas: primero se demuestra, después se escala.
+          </p>
         </div>
 
-        <ol class="process-track">
-          <li class="process-step" data-reveal>
-            <span class="process-num">01</span>
-            <div>
-              <p class="process-time">Semana 1</p>
-              <h3>Diagnóstico</h3>
-              <p>
-                Me siento con quien hace el trabajo hoy. Mido cuántas horas cuesta el proceso, dónde se rompe y qué vale
-                arreglarlo. Sale un alcance priorizado por retorno, no por tecnología.
-              </p>
-              <p class="process-out"><b>Entrega:</b> mapa del proceso y estimación de impacto</p>
+        <ol class="process-stack" id="process-stack">
+          <li class="process-step" style="--i: 0">
+            <div class="process-card">
+              <span class="process-num">01</span>
+              <div>
+                <p class="process-time">Semana 1</p>
+                <h3>Diagnóstico</h3>
+                <p>Me siento con quien hace el trabajo hoy. Mido cuántas horas cuesta el proceso, dónde se rompe y qué vale arreglarlo. Sale un alcance priorizado por retorno, no por tecnología.</p>
+                <p class="process-out"><b>Entrega:</b> mapa del proceso y estimación de impacto</p>
+              </div>
             </div>
           </li>
-          <li class="process-step" data-reveal>
-            <span class="process-num">02</span>
-            <div>
-              <p class="process-time">Semanas 2 a 4</p>
-              <h3>Piloto funcional</h3>
-              <p>
-                Construyo la pieza de mayor impacto y la pongo a correr con usuarios reales. No maquetas: algo que ya
-                resuelve una parte del problema y que se puede evaluar con datos.
-              </p>
-              <p class="process-out"><b>Entrega:</b> solución en uso y medición contra la línea base</p>
+          <li class="process-step" style="--i: 1">
+            <div class="process-card">
+              <span class="process-num">02</span>
+              <div>
+                <p class="process-time">Semanas 2 a 4</p>
+                <h3>Piloto funcional</h3>
+                <p>Construyo la pieza de mayor impacto y la pongo a correr con usuarios reales. No maquetas: algo que ya resuelve una parte del problema y que se puede evaluar con datos.</p>
+                <p class="process-out"><b>Entrega:</b> solución en uso y medición contra la línea base</p>
+              </div>
             </div>
           </li>
-          <li class="process-step" data-reveal>
-            <span class="process-num">03</span>
-            <div>
-              <p class="process-time">Mes 2 en adelante</p>
-              <h3>Escalamiento</h3>
-              <p>
-                Con el piloto validado, extiendo a los demás flujos, integro con los sistemas corporativos y endurezco
-                el manejo de errores, permisos y volumen real de operación.
-              </p>
-              <p class="process-out"><b>Entrega:</b> sistema en producción con monitoreo</p>
+          <li class="process-step" style="--i: 2">
+            <div class="process-card">
+              <span class="process-num">03</span>
+              <div>
+                <p class="process-time">Mes 2 en adelante</p>
+                <h3>Escalamiento</h3>
+                <p>Con el piloto validado, extiendo a los demás flujos, integro con los sistemas corporativos y endurezco el manejo de errores, permisos y volumen real de operación.</p>
+                <p class="process-out"><b>Entrega:</b> sistema en producción con monitoreo</p>
+              </div>
             </div>
           </li>
-          <li class="process-step" data-reveal>
-            <span class="process-num">04</span>
-            <div>
-              <p class="process-time">Cierre de cada fase</p>
-              <h3>Transferencia</h3>
-              <p>
-                Documentación, código en el repositorio de la empresa y capacitación al equipo interno. El objetivo es
-                que la operación no quede dependiendo de mí para seguir funcionando.
-              </p>
-              <p class="process-out"><b>Entrega:</b> documentación, repositorio y equipo capacitado</p>
+          <li class="process-step" style="--i: 3">
+            <div class="process-card">
+              <span class="process-num">04</span>
+              <div>
+                <p class="process-time">Cierre de cada fase</p>
+                <h3>Transferencia</h3>
+                <p>Documentación (ADRs, runbooks, pruebas), código en el repositorio de la empresa y capacitación al equipo interno. La operación no queda dependiendo de mí.</p>
+                <p class="process-out"><b>Entrega:</b> documentación, repositorio y equipo capacitado</p>
+              </div>
             </div>
           </li>
         </ol>
       </section>
 
-      <section class="packages-section" id="packages">
-        <div class="section-heading" data-reveal>
-          <p class="eyebrow">Modalidades</p>
-          <div>
-            <h2>Formas de trabajar juntos</h2>
-            <p>
-              Distintos niveles de compromiso según lo que la empresa necesite hoy. Todos incluyen documentación y
-              transferencia al equipo interno.
-            </p>
-          </div>
+      <!-- MODALIDADES -->
+      <section class="packages-section" id="packages" data-scene="6" data-title="Proceso">
+        <div class="section-heading section-heading--center" data-depth>
+          <p class="eyebrow" data-reveal>Modalidades</p>
+          <h2 data-reveal style="--i: 1">Formas de <b>trabajar juntos</b></h2>
+          <p data-reveal style="--i: 2">Distintos niveles de compromiso según lo que la empresa necesite hoy. Todos incluyen documentación y transferencia.</p>
         </div>
 
         <div class="packages-grid">
-          <article class="package-card interactive-card" data-reveal>
+          <article class="package-card tilt" data-reveal="left" style="--i: 0">
             <p class="package-label">Diagnóstico</p>
             <h3>Evaluación de automatización</h3>
-            <p class="package-desc">
-              Punto de entrada de bajo riesgo. Identifico qué procesos vale la pena automatizar y cuánto se recupera.
-            </p>
+            <p class="package-desc">Punto de entrada de bajo riesgo. Identifico qué procesos vale la pena automatizar y cuánto se recupera.</p>
             <ul>
               <li>Levantamiento con las áreas involucradas</li>
               <li>Cuantificación de horas y costos actuales</li>
@@ -759,31 +666,27 @@
             <p class="package-meta">Duración típica: 1 a 2 semanas</p>
           </article>
 
-          <article class="package-card interactive-card package-card--featured" data-reveal>
+          <article class="package-card package-card--featured tilt" data-reveal="zoom" style="--i: 1">
             <p class="package-label">Más solicitado</p>
             <h3>Proyecto por entregables</h3>
-            <p class="package-desc">
-              Un problema concreto, resuelto de principio a fin, con alcance y precio cerrados desde el inicio.
-            </p>
+            <p class="package-desc">Un problema concreto, resuelto de principio a fin, con alcance y precio cerrados desde el inicio.</p>
             <ul>
-              <li>Alcance, hitos y criterios de aceptación definidos</li>
+              <li>Alcance, hitos y criterios de aceptación</li>
               <li>Desarrollo iterativo con demos periódicas</li>
               <li>Puesta en producción y acompañamiento</li>
-              <li>Código, documentación y capacitación incluidos</li>
+              <li>Código, documentación y capacitación</li>
             </ul>
             <p class="package-meta">Duración típica: 4 a 12 semanas</p>
           </article>
 
-          <article class="package-card interactive-card" data-reveal>
+          <article class="package-card tilt" data-reveal="card" style="--i: 2">
             <p class="package-label">Continuidad</p>
             <h3>Capacidad mensual dedicada</h3>
-            <p class="package-desc">
-              Para empresas con una cola constante de necesidades de automatización y analítica.
-            </p>
+            <p class="package-desc">Para empresas con una cola constante de necesidades de automatización y analítica.</p>
             <ul>
               <li>Horas mensuales dedicadas a la operación</li>
               <li>Prioridades que se ajustan cada mes</li>
-              <li>Mantenimiento y evolución de lo ya entregado</li>
+              <li>Mantenimiento y evolución de lo entregado</li>
               <li>Es la modalidad que compara la calculadora</li>
             </ul>
             <p class="package-meta">Compromiso mensual renovable</p>
@@ -791,41 +694,49 @@
         </div>
       </section>
 
-      <section class="contact-section" id="contact" data-reveal>
-        <div>
-          <p class="eyebrow">Contacto</p>
-          <h2>Si tu operación necesita menos trabajo manual y más sistemas útiles, conversemos.</h2>
+      <!-- 08 · CONTACTO -->
+      <section class="contact-section" id="contact" data-scene="7" data-title="Contacto">
+        <div class="contact-inner">
+          <p class="eyebrow" data-reveal>08 · Contacto</p>
+          <h2 data-reveal="zoom" style="--i: 1">Si tu operación necesita menos trabajo manual y más <b>sistemas útiles</b>, conversemos.</h2>
+          <div class="contact-actions" data-reveal style="--i: 2">
+            <a class="primary-action magnetic" href="https://www.linkedin.com/in/camiloandresortegon" target="_blank" rel="noreferrer">LinkedIn <b aria-hidden="true">↗</b></a>
+            <a class="line-action magnetic" href="mailto:camilo.ortegonc@outlook.com">camilo.ortegonc@outlook.com <b aria-hidden="true">→</b></a>
+            <a class="line-action magnetic" href="https://github.com/OrtegonAutomation" target="_blank" rel="noreferrer">GitHub <b aria-hidden="true">↗</b></a>
+          </div>
         </div>
-        <div class="contact-actions">
-          <a class="primary-action" href="https://www.linkedin.com/in/camiloandresortegon" target="_blank" rel="noreferrer">LinkedIn <b>↗</b></a>
-          <a class="line-action" href="mailto:camilo.ortegonc@outlook.com">camilo.ortegonc@outlook.com <b>→</b></a>
-        </div>
+        <footer class="site-footer">
+          <span>© <span id="year">2026</span> Camilo Andres Ortegon Cuevas</span>
+          <span>Bogotá, Colombia · Escena 3D en tiempo real con Three.js</span>
+        </footer>
       </section>
     </main>
 
     <template id="featured-card-template">
-      <article class="project-card interactive-card" data-reveal>
-        <div class="project-visual"></div>
-        <div class="project-card-top">
-          <span class="project-index"></span>
-          <p class="project-kicker"></p>
-        </div>
-        <div class="project-card-body">
+      <article class="project-card">
+        <div class="project-inner">
+          <div class="project-screen" aria-hidden="true">
+            <span class="screen-index"></span>
+            <canvas class="screen-canvas" width="560" height="300"></canvas>
+          </div>
+          <div class="project-card-top">
+            <p class="project-kicker"></p>
+            <span class="visibility-badge"></span>
+          </div>
           <h3></h3>
           <p class="project-description"></p>
+          <ul class="project-metrics"></ul>
           <div class="chip-row project-stack"></div>
+          <a class="project-link" target="_blank" rel="noreferrer"></a>
         </div>
-        <a class="project-link" target="_blank" rel="noreferrer" aria-label="Ver repositorio">
-          <span aria-hidden="true">↗</span>
-        </a>
       </article>
     </template>
 
     <template id="repo-card-template">
-      <article class="repo-card interactive-card" data-reveal>
+      <article class="repo-card tilt" data-reveal="card">
         <div class="repo-top">
           <p class="repo-language"></p>
-          <p class="repo-category"></p>
+          <span class="visibility-badge"></span>
         </div>
         <h3></h3>
         <p class="repo-description"></p>
@@ -838,10 +749,12 @@
 
     <noscript>
       <div class="noscript-banner">
-        Este sitio necesita JavaScript para cargar automáticamente la información pública de GitHub.
+        Este sitio usa JavaScript para la escena 3D y para cargar automáticamente los proyectos.
       </div>
     </noscript>
 
-    <script src="script.js"></script>
+    <script src="assets/three.min.js" defer></script>
+    <script src="assets/scene.js" defer></script>
+    <script src="script.js" defer></script>
   </body>
 </html>

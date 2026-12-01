@@ -27,3 +27,10 @@ The static site will keep using the public GitHub API for profile and repository
 ## Implementation Notes
 
 Keep the current static architecture: `index.html`, `styles.css`, and `script.js`. No build step is required.
+
+## Actualización 2026-12 · Capa 3D y transiciones por scroll
+
+- Escena Three.js fija de fondo (`assets/scene.js`, Three r149 en `assets/three.min.js`) con una "isla" por bloque: núcleo, barras de valor, red de integración, carrusel de proyectos, hélice de trayectoria, monedas (calculadora), oleoducto (proceso) y globo (contacto). La cámara vuela entre islas según el scroll y reacciona al puntero.
+- Revelado 3D al entrar/salir del viewport (perspectiva, rotación y desenfoque), galería horizontal fija tipo coverflow, línea de tiempo dibujada con el scroll, pila 3D fija para el proceso y marquee 3D sensible a la velocidad del scroll.
+- Proyectos privados descritos sin enlazar código; públicos sincronizados con la API de GitHub.
+- Responsive: barra superior y menú a pantalla completa bajo 1100 px, una columna bajo 720 px, ajustes para pantallas bajas. `prefers-reduced-motion` desactiva animaciones y el pin de la galería.
