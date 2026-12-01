@@ -1357,11 +1357,15 @@ ol {
   gap: 14px;
   padding: 20px 22px;
   border: 1px solid var(--line);
-  background: rgba(6, 12, 14, 0.94);
+  border-color: rgba(242, 180, 52, calc(var(--a) * 0.45));
+  background: #070d0f;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-  opacity: calc(0.1 + var(--a) * 0.9);
-  transform: translate3d(calc((1 - var(--a)) * 48px), 0, calc((1 - var(--a)) * -120px)) rotateY(calc((1 - var(--a)) * -22deg));
-  filter: blur(calc((1 - var(--a)) * 1.5px));
+  transform: translate3d(calc((1 - var(--a)) * 36px), 0, calc((1 - var(--a)) * -90px)) rotateY(calc((1 - var(--a)) * -16deg));
+}
+
+/* El panel siempre es opaco; solo el contenido se atenúa en las filas inactivas */
+.service-detail > * {
+  opacity: calc(0.35 + var(--a) * 0.65);
 }
 
 .service-detail > p:first-child {

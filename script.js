@@ -646,8 +646,9 @@ function updateServices(vh) {
       return;
     }
     const center = r.top + r.height / 2;
-    const dist = Math.abs(center - vh * 0.5) / (r.height * 1.15);
-    const a = prefersReduced ? 1 : clamp(1 - dist, 0, 1);
+    // Meseta: la fila queda totalmente encendida en una franja amplia alrededor del centro
+    const dist = Math.abs(center - vh * 0.5) / r.height;
+    const a = prefersReduced ? 1 : clamp(1.3 - dist * 1.1, 0, 1);
     row.style.setProperty("--a", (a * a * (3 - 2 * a)).toFixed(3));
   });
 }
